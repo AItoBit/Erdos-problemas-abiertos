@@ -2,7 +2,8 @@ name: Lean proof checks
 on:
   push:
     paths:
-      - '**.lean'
+      - 'ErdosResearch.lean'
+      - 'ErdosResearch/**.lean'
       - 'lake*'
       - 'lean-toolchain'
       - 'scripts/check_lean.py'

@@ -6,3 +6,8 @@ import ErdosResearch.Totient
 import ErdosResearch.Cover
 import ErdosResearch.Progressions
 import ErdosResearch.BadPrimes
+import ErdosResearch.Sidon
+import ErdosResearch.GraphCounts
+import ErdosResearch.Centroid
+import ErdosResearch.Farey68
+import ErdosResearch.Books80
