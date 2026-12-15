@@ -12,3 +12,4 @@ import ErdosResearch.Centroid
 import ErdosResearch.Farey68
 import ErdosResearch.Books80
 import ErdosResearch.FarProducts
+import ErdosResearch.ThreeBases
