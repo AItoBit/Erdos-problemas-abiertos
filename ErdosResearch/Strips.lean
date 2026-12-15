@@ -87,21 +87,25 @@ lemma row_excludes {a n d k z : ℕ} (ha : 0 < a) (hn : 0 < n)
   intro prime
   rcases prime.eq_one_or_self_of_dvd d dvd with h | h <;> omega
 
+lemma multiple_power {b l t q : ℕ} (ht : b ^ t ≡ 1 [MOD q]) (hl : t ∣ l) :
+    b ^ l ≡ 1 [MOD q] := by
+  obtain ⟨r,rfl⟩ := hl
+  rw [pow_mul]
+  simpa only [one_pow] using ht.pow r
+
 lemma lift_strip {b l : ℕ} (hb : b.Coprime Q) (hl : period ∣ l) (j : ℕ) :
     b ^ l * multiplier j ≡ seed [MOD Q] := by
-  obtain ⟨r,rfl⟩ := hl
   have hg : multiplier j ≡ seed [MOD 6 * Q] := Nat.ModEq.modulus_mul_add
   have hq : multiplier j ≡ seed [MOD Q] := hg.of_dvd (dvd_mul_left Q 6)
   have hpow : b ^ period ≡ 1 [MOD Q] := Nat.ModEq.pow_totient hb
-  rw [pow_mul]
-  simpa only [one_pow, one_mul] using (hpow.pow r).mul hq
+  simpa only [one_mul] using (multiple_power hpow hl).mul hq
 
 theorem strips (j k l : ℕ) (h : period ∣ k ∨ period ∣ l) :
     ¬ (2 ^ k * 3 ^ l * multiplier j + 1).Prime := by
   have bound (b r : ℕ) (hb : 0 < b) : seed ≤ b ^ r * multiplier j := by
     have le : seed ≤ multiplier j := Nat.le_add_left _ _
-    exact le.trans (by simpa using Nat.mul_le_mul_right (multiplier j)
-      (show 1 ≤ b ^ r from pow_pos hb r))
+    apply le.trans
+    simpa only [one_mul] using Nat.mul_le_mul_right (multiplier j) (show 1 ≤ b ^ r from pow_pos hb r)
   rcases h with hk | hl
   · rw [mul_comm (2^k),mul_assoc]
     exact row_excludes (k := l) (by decide : 0 < 3) (by decide : 0 < 120)
@@ -124,6 +128,7 @@ theorem both_axes (j : ℕ) : (multiplier j).Coprime 6 ∧
 #print axioms valid
 #print axioms period_positive
 #print axioms row_excludes
+#print axioms multiple_power
 #print axioms lift_strip
 #print axioms strips
 #print axioms both_axes

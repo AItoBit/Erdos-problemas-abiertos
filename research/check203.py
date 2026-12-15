@@ -34,3 +34,35 @@ for k in range(1,100):
     if misses:
         print("uncovered by these divisors",k,misses[0])
         break
+
+# Extend without disturbing either original cover. Each new modulus removes
+# at least one uncovered pair. Reuse that residue as often as possible.
+from collections import Counter
+seed,step=m,M
+side=64
+todo=[(k,l) for k in range(1,side+1) for l in range(1,side+1)
+      if all(pow(2,k,p)*pow(3,l,p)%p!=v for p,v in pairs)]
+print("initial uncovered in square",len(todo))
+new=[]
+p=3
+while todo:
+    p+=2
+    if gcd(p,M)>1:
+        continue
+    values=[pow(2,k,p)*pow(3,l,p)%p for k,l in todo]
+    v=Counter(values).most_common(1)[0][0]
+    m+=M*((-pow(v,-1,p)-m)*pow(M,-1,p)%p)
+    M*=p
+    new.append((p,v))
+    todo=[z for z,w in zip(todo,values) if w!=v]
+assert m%step==seed and M%step==0 and gcd(6,m)==1
+assert all(1<p<m and M%p==0 and (m*v+1)%p==0 for p,v in pairs+new)
+# Fresh direct check on all 4,225 cells, including the two axes.
+for k in range(side+1):
+    for l in range(side+1):
+        x=(m<<k)*3**l+1
+        assert any(x%p==0 for p,_ in pairs+new)
+print("square",side,"extra moduli",len(new),"largest",p)
+print("moduli and target residues",new)
+print("extended m",m)
+print("extended M",M)
