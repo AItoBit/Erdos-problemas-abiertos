@@ -33,10 +33,15 @@ jobs:
           git apply "$root/bridges/lema/276.patch" "$root/bridges/lema/288.patch"
           lake env lean --version
           lake exe cache get
-          lake build +FormalConjectures.ErdosProblems.276 +FormalConjectures.ErdosProblems.288
+          lake build +FormalConjecturesUtil
+          dest=".lake/build/lib/lean/FormalConjectures/ErdosProblems"
+          mkdir -p "$dest"
+          for id in 276 288; do
+            lake env lean -o "$dest/$id.olean" "FormalConjectures/ErdosProblems/$id.lean"
+          done
           cat > CheckLema.lean <<'LEAN'
-          import FormalConjectures.ErdosProblems.276
-          import FormalConjectures.ErdosProblems.288
+          import FormalConjectures.ErdosProblems.«276»
+          import FormalConjectures.ErdosProblems.«288»
           #print axioms Erdos276.no_cover_iff
           #print axioms Erdos288.finite_of_succ
           #print axioms Erdos288.exists_gt_two_iff_three
