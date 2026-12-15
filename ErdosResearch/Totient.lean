@@ -78,4 +78,19 @@ theorem erdos_409.parts.i.isBigO (c : ℕ → ℕ)
 #print axioms prime_hit
 #print axioms erdos_409.parts.i.isBigO
 
+noncomputable def erdos_409.parts.i.isLittleO.answer (n : ℕ) : ℝ :=
+  Real.sqrt n * Real.log n
+
+/-- A logarithmic loss beyond the square-root bound yields a strict little-o estimate. -/
+theorem erdos_409.parts.i.isLittleO (c : ℕ → ℕ)
+    (h : ∀ n > 0, IsLeast { i | (φ · + 1)^[i] n |>.Prime } (c n)) :
+    (fun n => (c n : ℝ)) =o[atTop] erdos_409.parts.i.isLittleO.answer := by
+  have hlog : (fun _ : ℕ => (1 : ℝ)) =o[atTop] (fun n : ℕ => Real.log n) :=
+    (Asymptotics.isLittleO_const_id_atTop (1 : ℝ)).comp_tendsto
+      (Real.tendsto_log_atTop.comp tendsto_natCast_atTop)
+  simpa only [mul_one, erdos_409.parts.i.isBigO.answer, erdos_409.parts.i.isLittleO.answer]
+    using (erdos_409.parts.i.isBigO c h).mul_isLittleO hlog
+
+#print axioms erdos_409.parts.i.isLittleO
+
 end Erdos409

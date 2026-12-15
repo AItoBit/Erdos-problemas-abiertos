@@ -46,7 +46,7 @@ theorem blocked_card_le {a : ZMod q} (h : ¬ Admissible a) (K : ℕ)
     (s : Finset ℕ) (hs : ∀ n ∈ s, n < 2 ^ K ∧ (n : ZMod q) = a ∧
       ∃ p k l : ℕ, p.Prime ∧ n = p + 2 ^ k + 2 ^ l) :
     s.card ≤ (q + 1) * K * K := by
-  let t := ((Finset.range (q + 1)).product (Finset.range K)).product (Finset.range K)
+  let t := (Finset.range (q + 1) ×ˢ Finset.range K) ×ˢ Finset.range K
   let f : (ℕ × ℕ) × ℕ → ℕ := fun x => x.1.1 + 2 ^ x.1.2 + 2 ^ x.2
   have sub : s ⊆ t.image f := by
     intro n hn
@@ -58,12 +58,13 @@ theorem blocked_card_le {a : ZMod q} (h : ¬ Admissible a) (K : ℕ)
       simpa only [Nat.cast_add, Nat.cast_pow, Nat.cast_ofNat] using ha
     have hk : k < K := by
       by_contra! hle
-      have := Nat.pow_le_pow_right (by decide : 0 < 2) hle
-      omega
+      apply hK.not_ge
+      exact le_trans (Nat.pow_le_pow_right (by decide : 0 < 2) hle)
+        (le_trans (Nat.le_add_left _ p) (Nat.le_add_right _ _))
     have hl : l < K := by
       by_contra! hle
-      have := Nat.pow_le_pow_right (by decide : 0 < 2) hle
-      omega
+      apply hK.not_ge
+      exact le_trans (Nat.pow_le_pow_right (by decide : 0 < 2) hle) (Nat.le_add_left _ _)
     refine Finset.mem_image.mpr ⟨((p, k), l), ?_, rfl⟩
     simp only [t, Finset.mem_product, Finset.mem_range]
     exact ⟨⟨Nat.lt_succ_of_le hq, hk⟩, hl⟩
