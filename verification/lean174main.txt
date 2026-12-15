@@ -1,0 +1,11 @@
+Selected lines from https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49494088809/job/152367609969
+Commit b595369718549540cbeeec0bf15165255b7081ae
+
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Build completed successfully (8925 jobs).
+'Archive174Set.indexed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Archive174Set.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the axiom lists of all 2 results in Archive174Set.
+Build completed successfully (8951 jobs).
+'Archive174Main.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the axiom lists of all 1 results in Archive174Main.
