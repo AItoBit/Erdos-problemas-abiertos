@@ -1,0 +1,33 @@
+name: Lean proof checks
+on:
+  push:
+    paths:
+      - '**.lean'
+      - 'lake*'
+      - 'lean-toolchain'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean and retrieve Mathlib
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lake env lean --version
+          lake exe cache get
+      - name: Build and inspect proof dependencies
+        run: |
+          set -o pipefail
+          if grep -Enw 'sorry|admit|sorryAx|axiom|unsafe|native_decide' ErdosResearch.lean ErdosResearch/*.lean; then exit 1; fi
+          lake build 2>&1 | tee "$RUNNER_TEMP/build.log"
+          grep 'depends on axioms\|does not depend on any axioms' "$RUNNER_TEMP/build.log"
+          if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' "$RUNNER_TEMP/build.log"; then exit 1; fi
