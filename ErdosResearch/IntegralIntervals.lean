@@ -28,7 +28,7 @@ theorem finite_of_succ {k : ℕ} (hk : 0 < k) (h : (integralFamilies (k + 1)).Fi
       | zero => simp
       | succ i => simpa using (hI i).1
     · refine ⟨1 + n, ?_⟩
-      simp [Fin.sum_univ_succ, hn]
+      simpa [Fin.sum_univ_succ] using hn
   · funext i
     simp
 

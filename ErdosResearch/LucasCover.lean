@@ -32,6 +32,25 @@ theorem no_cover_iff (a : ℕ → ℕ) :
     exact hk p (Nat.mem_primeFactors.mpr ⟨hp, hpn, by omega⟩)
       (hd.trans (Nat.gcd_dvd_right n (a k)))
 
+/-- The quadratic form obtained from the square invariant found by Lema.
+It flips sign at each step of the recurrence. -/
+theorem sign_change (x y : ℤ) :
+    y^2 + y * (x+y) - (x+y)^2 = -(x^2 + x*y - y^2) := by
+  ring
+
+/-- All orbit points are on the union of two conics, including after reduction
+modulo a prime. -/
+theorem square_invariant (a : ℕ → ℤ) (h : ∀ i, a (i+2) = a i + a (i+1)) (n : ℕ) :
+    (a n ^ 2 + a n * a (n+1) - a (n+1) ^ 2)^2 =
+      (a 0 ^ 2 + a 0 * a 1 - a 1 ^ 2)^2 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [show n.succ + 1 = n + 2 from rfl, h, sign_change, neg_sq]
+    exact ih
+
 #print axioms no_cover_iff
+#print axioms sign_change
+#print axioms square_invariant
 
 end LucasCover
