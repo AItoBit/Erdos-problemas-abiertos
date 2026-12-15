@@ -1,0 +1,51 @@
+name: Erdős 174main set classification
+on:
+  push:
+    paths:
+      - 'bridges/174main/**.lean'
+      - '.github/workflows/proof174main.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: openai/math
+          ref: d8a83e95f2784780115951f4e26343f0de305676
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: lean/OAI/Combinatorics/EuclideanRamsey
+      - name: Install Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Match versions and load Mathlib
+        run: |
+          set -o pipefail
+          diff -w lean-toolchain upstream/lean/lean-toolchain
+          cp -r upstream/lean/OAI .
+          cp bridges/174main/Adapter.lean .
+          cp bridges/174main/Proof.lean .
+          if grep -Enw 'sorry|admit|sorryAx|axiom|unsafe|native_decide' Adapter.lean Proof.lean; then exit 1; fi
+          printf '\n[[lean_lib]]\nname = "OAI"\n\n[[lean_lib]]\nname = "Adapter"\n' >> lakefile.toml
+          lake env lean --version
+          lake exe cache get
+      - name: Compare quantifiers and dimensions
+        run: |
+          set -o pipefail
+          lake build +Adapter
+          lake env lean Adapter.lean 2>&1 | tee "$RUNNER_TEMP/adapter.log"
+          python3 scripts/check_bridge.py Adapter.lean "$RUNNER_TEMP/adapter.log"
+      - name: Rebuild the classification and specialize to finite sets
+        run: |
+          set -o pipefail
+          lake build +OAI.Combinatorics.EuclideanRamsey.Main
+          lake env lean Proof.lean 2>&1 | tee "$RUNNER_TEMP/bridge.log"
+          python3 scripts/check_bridge.py Proof.lean "$RUNNER_TEMP/bridge.log"
