@@ -2,11 +2,34 @@
 
 [Seguimiento de las 813 declaraciones](seguimiento.csv) · [Índice de los 522 problemas](INDICE.md) · [Código Lean](ErdosResearch) · [Bibliografía inicial](research/consensus.md) · [Segunda revisión](research/consensus-2.md) · [Comprobaciones](verification/round2.md)
 
-**15 de diciembre de 2026.** El archivo original agrupaba 813 declaraciones de investigación en 522 números. Hay notas, cálculos o referencias específicas para **155 declaraciones de 118 números**. Quedan **658 declaraciones sin estudio matemático individual** en este proyecto. Algunos resultados parciales tratan casos finitos, otros dependen de hipótesis que se indican en la tabla. El recuento de lemas compilados incluye pasos auxiliares y reproducciones de pruebas previas.
+**15 de diciembre de 2026.** El archivo original agrupaba 813 declaraciones de investigación en 522 números. Hay notas, cálculos o referencias específicas para **193 declaraciones de 146 números**. Quedan **620 declaraciones sin estudio matemático individual** en este proyecto. Algunos resultados parciales tratan casos finitos, otros dependen de hipótesis que se indican en la tabla. El recuento de lemas compilados incluye pasos auxiliares y reproducciones de pruebas previas.
+
+## Cómo leer los resultados
+
+[Resultados verificados](verification/resultados.csv) reúne **122 resultados Lean**. Los primeros **19** corresponden a declaraciones distintas del índice según la revisión matemática. Hay 6 respuestas afirmativas, 7 negativas y 6 respuestas a preguntas que pedían una función, una cota o una clasificación. Las demás filas incluyen lemas, comprobaciones finitas y extensiones. Cada fila enlaza el código en la revisión compilada y el registro de dependencias.
+
+Las respuestas incluyen reproducciones y aplicaciones de trabajos anteriores. En particular, el 409 ofrece cotas explícitas sin determinar el orden óptimo. El 422 acota toda solución total que satisfaga la recurrencia, y deja abierta su existencia. En el 174, las dos refutaciones niegan las afirmaciones universales. Los nombres de los resultados se cotejan con los registros mediante `python3 scripts/coverage.py`. La correspondencia matemática de los enunciados se revisa por separado.
+
+[Las trece propuestas a Formal Conjectures](#contribuciones-a-formal-conjectures) tienen su propio alcance y su propia verificación. Algunas actualizan referencias o incorporan resultados parciales. La aprobación corresponde a los revisores del proyecto.
+
+## Tercera ronda
+
+Esta ronda añade 38 declaraciones y completa la primera revisión individual de la selección hasta el 238. La primera pendiente es [241](enunciados/0241.md). Las dos últimas rondas añaden en conjunto 108 declaraciones con algún trabajo documentado. La columna `trabajo` del [seguimiento](seguimiento.csv) indica el alcance en cada caso. Una referencia, un lema auxiliar o una comprobación finita no cuentan como una solución general.
+
+| Erdős | Resultado y alcance | Evidencia |
+|---|---|---|
+| 155 | Para todo $N\ge 1$ se verifica $F(N+2)\le F(N)+1$. Falta el salto arbitrario. | [Lean](bridges/155/Proof.lean) · [Nota](research/151-170.md) |
+| 160 | La cota superior se verifica a partir de la prueba de Mira Leung. La inferior se deduce por escrito de Bloom y Sisask. | [Lean](bridges/160/Proof.lean) · [Argumentos](research/151-170.md) |
+| 168 | El cálculo racional sitúa la densidad entre 0,800965755003 y 0,800965755009. Si es racional, su denominador es al menos 376.493. La irracionalidad sigue pendiente. | [Cálculo](research/168.md) · [Implicación en Lean](ErdosResearch/Window.lean) |
+| 174 | Lean verifica la clasificación de OpenAI adaptada a conjuntos, la refutación de Graham de Pálvölgyi formalizada por Mira Leung y la refutación de Leader–Russell–Walters mediante cuatro puntos en una circunferencia. | [Pruebas y procedencia](research/174.md) · [Axiomas](verification/lean174lrw.txt) |
+| 203 | Una misma progresión de multiplicadores sirve para ambos ejes y dos familias infinitas de pares de exponentes. Una subprogresión cubre además el cuadrado de 0 a 64. Falta cubrir todos los pares con un solo multiplicador. | [Lean](ErdosResearch/Strips.lean) · [Certificado](verification/check203.txt) |
+| 205 y 208 | Hasta cien millones se encuentran 2.038 excepciones impares en el 205. El mayor salto completo entre enteros libres de cuadrados es 10. | [Criba](research/check205.cpp) · [Registro](verification/check205.txt) |
+| 217 | Lean certifica distancias y determinantes para tamaños de 1 a 8. Para 9 se descartan dos retículos con diámetro a lo sumo 7 mediante búsqueda finita. | [Lean](ErdosResearch/Crescent.lean) · [Alcance geométrico](research/217-238.md) |
+| 218 y 234 | Las dos preguntas de densidad del 218 son equivalentes. En el 234 bastaría probar existencia para umbrales racionales. Ambas deducciones usan una criba y se detallan por escrito. | [Argumentos](research/217-238.md) · [Recuentos](verification/check218.txt) |
 
 ## Segunda ronda
 
-Hay una nota individual o una referencia para cada enunciado incluido en la selección hasta el 148. Esta ronda añadió 70 declaraciones. La siguiente sin tratar es la del [151](enunciados/0151.md). Algunas notas contienen demostraciones de casos concretos y otras explican la dificultad que falta resolver. Las atribuciones y versiones se detallan en [la auditoría](verification/round2.md).
+Hay una nota individual o una referencia para cada enunciado incluido en la selección hasta el 148. Esta ronda añadió 70 declaraciones. Algunas notas contienen demostraciones de casos concretos y otras explican la dificultad que falta resolver. Las atribuciones y versiones se detallan en [la auditoría](verification/round2.md).
 
 | Erdős | Resultado y alcance | Evidencia |
 |---|---|---|
@@ -14,10 +37,10 @@ Hay una nota individual o una referencia para cada enunciado incluido en la sele
 | 66 | Con el teorema de Chengyi Fang, se verifican el límite uno y la existencia de un límite no nulo. Con un conjunto arbitrario, los límites reales posibles son exactamente los no negativos. | [Lean](bridges/66/Proof.lean) · [Nota](research/66-80.md) |
 | 70 | La variante `omega_one` queda refutada ya para cuatro. Las otras dos preguntas se estudian aparte. | [Lean](bridges/70/Proof.lean) · [Nota](research/66-80.md) |
 | 74 | La cota de borrado de raíz cuadrada implica colorabilidad finita. Refutación de preternatural-tocsin. | [Lean](bridges/74/Proof.lean) · [Nota](research/66-80.md) |
-| 96 | La cantidad máxima de pares a distancia unidad en posición convexa no es de orden lineal superior. Prueba de Kruer, Kohlmeyer y Price. | [Lean](bridges/96/Proof.lean) · [Nota](research/81-100.md) |
+| 96 | No existe una cota lineal para el número de pares a distancia uno en posición convexa. Prueba de Kruer, Kohlmeyer y Price. | [Lean](bridges/96/Proof.lean) · [Nota](research/81-100.md) |
 | 114 | Zhang demuestra la desigualdad para todo grado positivo. La PR enlaza su prueba y el registro del autor. La recompilación independiente sigue pendiente. | [Lean](bridges/114/Proof.lean) · [Nota](research/101-114.md) · [Ejecución](https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49487495910) |
 | 123 | Se verifica la variante `powers_2_3_5_snug` mediante el resultado de Principia Math. | [Lean](bridges/123/Proof.lean) · [Nota](research/120-137.md) |
-| 124 | Con bases 3, 4 y 5 y exponentes positivos se representan todos los enteros desde 80. El certificado entero excluye 79. En familias finitas de bases se certifican también miles de casos mediante un argumento de prolongación. Falta la afirmación general. | [Lean](ErdosResearch/ThreeBases.lean) · [Demostración](research/124.md) · [Cálculos](verification/check124.txt) |
+| 124 | Con bases 3, 4 y 5 y exponentes positivos se representan todos los enteros desde 80. Lean comprueba además que 79 queda fuera. En familias finitas de bases se certifican también miles de casos mediante un argumento de prolongación. Falta la afirmación general. | [Lean](ErdosResearch/ThreeBases.lean) · [Demostración](research/124.md) · [Cálculos](verification/check124.txt) |
 | 137 | Verificamos la variante de factores primos de exponente uno a partir de la prueba de Sigurd Høystad. Deducimos que solo hay un número finito de pares de longitud y comienzo que darían un producto potente. Queda por decidir si existe alguno. | [Lean](bridges/137/Proof.lean) · [Nota](research/120-137.md) |
 
 ## Resultados de la primera ronda
@@ -36,7 +59,7 @@ Hay una nota individual o una referencia para cada enunciado incluido en la sele
 
 ## Contribuciones a Formal Conjectures
 
-Las diez propuestas se enviaron en inglés y se limitan a los resultados indicados. Los enlaces muestran el estado de cada revisión. Las pruebas largas se documentan mediante sus fuentes.
+Las trece propuestas se enviaron en inglés y se limitan a los resultados indicados. Los enlaces muestran el estado de cada revisión. Las pruebas largas se documentan mediante sus fuentes.
 
 | Problema | Propuesta | Compilación de Formal Conjectures |
 |---|---|---|
@@ -46,8 +69,11 @@ Las diez propuestas se enviaron en inglés y se limitan a los resultados indicad
 | 66 | [PR 10574](https://github.com/google-deepmind/formal-conjectures/pull/10574) enlaza el caso de límite uno. La cuestión principal está anunciada por el autor en el [aviso 10273](https://github.com/google-deepmind/formal-conjectures/issues/10273). | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49489139707) |
 | 74 | [PR 10572](https://github.com/google-deepmind/formal-conjectures/pull/10572) corrige el signo y enlaza la refutación de la variante de raíz cuadrada. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49487969605) |
 | 114 | [PR 10573](https://github.com/google-deepmind/formal-conjectures/pull/10573) enlaza la demostración de Zhang para todos los grados positivos. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49487976817) |
-| 148 | [PR 10575](https://github.com/google-deepmind/formal-conjectures/pull/10575) actualiza la cota para el doble logaritmo del recuento de fracciones egipcias. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49490887716) |
 | 142 | [PR 10565](https://github.com/google-deepmind/formal-conjectures/pull/10565) documenta la variante `lower` a partir del teorema cuantitativo de OpenAI. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49481466273) |
+| 148 | [PR 10575](https://github.com/google-deepmind/formal-conjectures/pull/10575) actualiza la cota para el doble logaritmo del recuento de fracciones egipcias. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49490887716) |
+| 155 | [PR 10578](https://github.com/google-deepmind/formal-conjectures/pull/10578) demuestra en Lean la cota para dos pasos en conjuntos de Sidon. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49493626190) |
+| 168 | [PR 10576](https://github.com/google-deepmind/formal-conjectures/pull/10576) cita la fórmula explícita de Li, Li y Yang para la densidad. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49493210660) |
+| 174 | [PR 10580](https://github.com/google-deepmind/formal-conjectures/pull/10580) incorpora el criterio tensorial y corrige el alcance de la negación de Leader–Russell–Walters. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49495724302) |
 | 409 | [PR 10566](https://github.com/google-deepmind/formal-conjectures/pull/10566) añade una cota cuantitativa para la terminación. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49482024844) |
 | 1056 | [PR 10564](https://github.com/google-deepmind/formal-conjectures/pull/10564) verifica tres casos y corrige la notación del enunciado. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49481095251) |
 
@@ -66,6 +92,10 @@ Se conserva la numeración del archivo original, incluidos sus saltos. Los núme
 - [101 a 114](research/101-114.md) muestran la equivalencia del 101 y la variante de cinco puntos del 102.
 - [120 a 137](research/120-137.md) incluyen los tres enunciados de densidad del 125 y [los certificados del 124](research/124.md).
 - [138 a 148](research/138-148.md) incluyen el recuento de progresiones de primos consecutivos hasta mil millones y la relación entre las preguntas de existencia e infinitud del 141.
+- [151 a 170](research/151-170.md) incluyen el caso de dos pasos del 155 y [el cálculo de la densidad del 168](research/168.md).
+- [174](research/174.md) detalla las tres variantes de configuraciones de Ramsey y los autores de las pruebas usadas.
+- [188 a 213](research/188-213.md) incluyen dos familias de exponentes del 203, las excepciones impares del 205 y la implicación del 212 al 213.
+- [217 a 238](research/217-238.md) incluyen los certificados geométricos, la densidad nula de empates del 218 y una reducción del 234 a umbrales racionales.
 - [510](research/510.md) y [995 y 996](research/995-996.md) explican los contraejemplos y sus cuantificadores.
 - [1142](research/1142.md) contiene una criba exacta para $2<n<2^{110}$. Los únicos valores hallados son $4,7,15,21,45,75,105$. La pregunta de infinitud sigue sin resolverse aquí.
 
@@ -75,10 +105,10 @@ Se conserva la numeración del archivo original, incluidos sus saltos. Los núme
 
 | Proyecto | Comprobación | Registro |
 |---|---|---|
-| Lean 4.34.1 y Mathlib | 66 declaraciones en quince módulos, incluidas las 18 de la reproducción del 786(i). | [Compilación](https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49489641031) · [Axiomas](verification/lean.txt) |
+| Lean 4.34.1 y Mathlib | 95 declaraciones en 19 módulos, incluidas las 18 de la reproducción del 786(i). | [Compilación](https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49498453485) · [Axiomas](verification/lean.txt) |
 | Lean 4.36.0 y el proyecto de vinnor | Cinco declaraciones, incluidas las tres conclusiones del 18. El flujo recompila el teorema externo en una revisión fija. | [Compilación](https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49484155345) · [Axiomas](verification/lean18.txt) |
 
-Los [proyectos de la segunda ronda](verification/round2.md) se comprueban por separado por sus distintas versiones de Lean y Mathlib. En las comprobaciones superadas, `#print axioms` solo registra `propext`, `Classical.choice` y `Quot.sound`. Las pruebas compiladas aquí no contienen `sorry` ni añaden axiomas. Las firmas originales en Markdown y los proyectos citados tienen su propio alcance.
+Los [proyectos de las rondas segunda y tercera](verification/round2.md) se comprueban por separado por sus distintas versiones de Lean y Mathlib. En las comprobaciones superadas, las dependencias se limitan a `propext`, `Classical.choice` y `Quot.sound`. Los ocho certificados del 217 no dependen de ningún axioma. Las pruebas compiladas aquí no contienen `sorry` ni añaden axiomas. Las firmas originales en Markdown y los proyectos citados tienen su propio alcance.
 
 Con elan instalado, estos comandos de Bash compilan el proyecto principal desde la raíz.
 
@@ -89,7 +119,7 @@ lake build 2>&1 | tee /tmp/erdos-build.log
 python3 scripts/check_lean.py /tmp/erdos-build.log
 ```
 
-El [problema 18](research/18.md) usa un entorno separado por la versión de Mathlib. Para repetir los nueve cálculos y pruebas de Python, con NumPy y SymPy instalados, ejecutar `python3 scripts/replay.py`. Los seis cálculos adicionales se reproducen con `python3 scripts/replay2.py` y un compilador C++17. Los dos programas comparan sus salidas con los registros guardados.
+El [problema 18](research/18.md) usa un entorno separado por la versión de Mathlib. Para repetir los nueve cálculos y pruebas de Python, con NumPy y SymPy instalados, ejecutar `python3 scripts/replay.py`. Los seis cálculos adicionales se reproducen con `python3 scripts/replay2.py` y un compilador C++17. Para los certificados del 168 al 238 se usa `python3 scripts/replay3.py` con Python 3.10 o posterior y C++17. Los tres programas contrastan los resultados con los registros guardados.
 
 ## Fuentes y licencia
 

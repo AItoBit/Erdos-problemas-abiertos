@@ -1,4 +1,4 @@
-"""Recompute the finite certificates for Erdős 168, 170, 203, 205 and 208."""
+"""Recompute the finite certificates from 168 to 238."""
 from pathlib import Path
 import subprocess
 import sys
@@ -22,3 +22,10 @@ with tempfile.TemporaryDirectory() as work:
     binary = str(Path(work) / "sieve")
     subprocess.run(["c++", "-std=c++17", "-O3", "research/check205.cpp", "-o", binary], check=True)
     verify([binary], "verification/check205.txt")
+verify([sys.executable, "research/check217.py"], "verification/check217.txt")
+with tempfile.TemporaryDirectory() as work:
+    for number, path in [(217,"nine217"),(218,"check218")]:
+        binary = str(Path(work) / f"check{number}")
+        subprocess.run(["c++", "-std=c++17", "-O3", f"research/check{number}.cpp",
+                        "-o", binary], check=True)
+        verify([binary], f"verification/{path}.txt")

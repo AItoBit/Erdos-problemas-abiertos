@@ -1,22 +1,15 @@
-Selected lines from https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49497634872/job/152379643392
-Commit 2cdb0fa12d0d4f8e7b72f67ce1f7fa57e10bb3c5
+Selected lines from https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49498453485/job/152382470890
+Commit 4de02736de83048f5f005bb85fb486ac5b9d4a4c
 
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-info: ErdosResearch/FarProducts.lean:72:0: 'Erdos52Far.sum_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/FarProducts.lean:73:0: 'Erdos52Far.card_sq_le_twice_product' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/ThreeBases.lean:191:0: 'Erdos124Three.small_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/ThreeBases.lean:192:0: 'Erdos124Three.missing_79' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/ThreeBases.lean:193:0: 'Erdos124Three.extend_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/ThreeBases.lean:194:0: 'Erdos124Three.next3' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/ThreeBases.lean:195:0: 'Erdos124Three.next4' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/ThreeBases.lean:196:0: 'Erdos124Three.next5' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/ThreeBases.lean:197:0: 'Erdos124Three.lift_bits' depends on axioms: [propext, Quot.sound]
-info: ErdosResearch/ThreeBases.lean:198:0: 'Erdos124Three.zero_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/ThreeBases.lean:199:0: 'Erdos124Three.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/ThreeBases.lean:200:0: 'Erdos124Three.grow' depends on axioms: [propext, Quot.sound]
-info: ErdosResearch/ThreeBases.lean:201:0: 'Erdos124Three.arbitrary_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/ThreeBases.lean:202:0: 'Erdos124Three.forget_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/ThreeBases.lean:203:0: 'Erdos124Three.three_four_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/Crescent.lean:85:0: 'Erdos217Lattice.certificate1' does not depend on any axioms
+info: ErdosResearch/Crescent.lean:86:0: 'Erdos217Lattice.certificate2' does not depend on any axioms
+info: ErdosResearch/Crescent.lean:87:0: 'Erdos217Lattice.certificate3' does not depend on any axioms
+info: ErdosResearch/Crescent.lean:88:0: 'Erdos217Lattice.certificate4' does not depend on any axioms
+info: ErdosResearch/Crescent.lean:89:0: 'Erdos217Lattice.certificate5' does not depend on any axioms
+info: ErdosResearch/Crescent.lean:90:0: 'Erdos217Lattice.certificate6' does not depend on any axioms
+info: ErdosResearch/Crescent.lean:91:0: 'Erdos217Lattice.certificate7' does not depend on any axioms
+info: ErdosResearch/Crescent.lean:92:0: 'Erdos217Lattice.certificate8' does not depend on any axioms
 info: ErdosResearch/Strips.lean:126:0: 'Erdos203Strips.check2' depends on axioms: [propext]
 info: ErdosResearch/Strips.lean:127:0: 'Erdos203Strips.check3' depends on axioms: [propext]
 info: ErdosResearch/Strips.lean:128:0: 'Erdos203Strips.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -44,16 +37,21 @@ info: ErdosResearch/BadPrimes.lean:452:0: 'Erdos786.partialDensity_succ' depends
 info: ErdosResearch/BadPrimes.lean:453:0: 'Erdos786.density_le_seven_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/BadPrimes.lean:454:0: 'Erdos786.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/BadPrimes.lean:455:0: 'Erdos786.not_erdos_786_parts_i' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/Books80.lean:21:0: 'Erdos80Incidence.defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/Books80.lean:33:0: 'Erdos80Incidence.quarter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/Farey68.lean:16:0: 'Erdos68Certificate.denominator_ge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/Farey68.lean:37:0: 'Erdos68Certificate.exclude_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/Centroid.lean:126:0: 'Erdos91.eq_of_sqDist_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/Centroid.lean:127:0: 'Erdos91.energy_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/Centroid.lean:128:0: 'Erdos91.two_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/Centroid.lean:129:0: 'Erdos91.equal_energy_card' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/GraphCounts.lean:64:0: 'Erdos59Counts.two_pow_extremalNumber_le_numFree' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/GraphCounts.lean:65:0: 'Erdos59Counts.lowerBound_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/ThreeBases.lean:191:0: 'Erdos124Three.small_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/ThreeBases.lean:192:0: 'Erdos124Three.missing_79' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/ThreeBases.lean:193:0: 'Erdos124Three.extend_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/ThreeBases.lean:194:0: 'Erdos124Three.next3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/ThreeBases.lean:195:0: 'Erdos124Three.next4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/ThreeBases.lean:196:0: 'Erdos124Three.next5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/ThreeBases.lean:197:0: 'Erdos124Three.lift_bits' depends on axioms: [propext, Quot.sound]
+info: ErdosResearch/ThreeBases.lean:198:0: 'Erdos124Three.zero_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/ThreeBases.lean:199:0: 'Erdos124Three.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/ThreeBases.lean:200:0: 'Erdos124Three.grow' depends on axioms: [propext, Quot.sound]
+info: ErdosResearch/ThreeBases.lean:201:0: 'Erdos124Three.arbitrary_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/ThreeBases.lean:202:0: 'Erdos124Three.forget_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/ThreeBases.lean:203:0: 'Erdos124Three.three_four_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/FarProducts.lean:72:0: 'Erdos52Far.sum_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/FarProducts.lean:73:0: 'Erdos52Far.card_sq_le_twice_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/Kite.lean:75:0: 'Kite.averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/Kite.lean:76:0: 'Kite.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/Kite.lean:169:0: 'Kite.metric_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -61,11 +59,21 @@ info: ErdosResearch/Kite.lean:170:0: 'Kite.perm_distance' depends on axioms: [pr
 info: ErdosResearch/Kite.lean:171:0: 'Kite.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/Kite.lean:232:0: 'Kite.dsq' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/Kite.lean:233:0: 'Kite.circle_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/Books80.lean:21:0: 'Erdos80Incidence.defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/Books80.lean:33:0: 'Erdos80Incidence.quarter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/Farey68.lean:16:0: 'Erdos68Certificate.denominator_ge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/Farey68.lean:37:0: 'Erdos68Certificate.exclude_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/GraphCounts.lean:64:0: 'Erdos59Counts.two_pow_extremalNumber_le_numFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/GraphCounts.lean:65:0: 'Erdos59Counts.lowerBound_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/Centroid.lean:126:0: 'Erdos91.eq_of_sqDist_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/Centroid.lean:127:0: 'Erdos91.energy_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/Centroid.lean:128:0: 'Erdos91.two_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/Centroid.lean:129:0: 'Erdos91.equal_energy_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosResearch/Progressions.lean:50:0: 'Erdos142.logarithmic_bound_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/Sidon.lean:117:0: 'SidonResearch.signed_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/Sidon.lean:118:0: 'SidonResearch.signed_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/Sidon.lean:119:0: 'SidonResearch.join_blocks' depends on axioms: [propext, Quot.sound]
 info: ErdosResearch/Sidon.lean:120:0: 'SidonResearch.ratio_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: ErdosResearch/Progressions.lean:50:0: 'Erdos142.logarithmic_bound_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/Cover.lean:83:0: 'Erdos7Comparison.hits_le' depends on axioms: [propext, Quot.sound]
 info: ErdosResearch/Cover.lean:84:0: 'Erdos7Comparison.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/Cover.lean:85:0: 'Erdos7Comparison.finite_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -89,5 +97,5 @@ info: ErdosResearch/Gap.lean:119:0: 'Erdos5Reduction.forced_interval' depends on
 info: ErdosResearch/Window.lean:96:0: 'ErdosWindow.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/Window.lean:97:0: 'ErdosWindow.sidon_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ErdosResearch/Window.lean:98:0: 'ErdosWindow.denominator_168' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (8943 jobs).
-Verified the axiom lists of all 87 named results in 18 modules.
+Build completed successfully (8944 jobs).
+Verified the axiom lists of all 95 named results in 19 modules.

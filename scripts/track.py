@@ -211,6 +211,16 @@ def contribution(n, name):
                    211: "cota de un sexto en dos rangos de colinealidad",
                    212: "implicación de 212 a 213",
                    213: "deducción condicional a partir de 212"}[n]
+    if n in (217,218,233,234,236,238):
+        note = "217-238"
+        summary = {217: "ejemplos de 1 a 8 y exclusión acotada para 9 en dos retículos",
+                   218: "densidad cero de empates y equivalencia de ambas desigualdades",
+                   233: "reducción al control de huecos largos",
+                   234: "basta la existencia en los racionales no negativos",
+                   236: "cota en un conjunto de densidad uno y en todos los pares",
+                   238: "todo c₁ para c₂ menor que 2, c₁ pequeño en general"}[n]
+        if n == 218 and name.endswith(".infinite_equal_prime_gap"):
+            summary = "equivalencia con 141 para ternas y recuento finito"
     if note:
         note = "research/"+note+".md"
         assert Path(note).is_file(), note
