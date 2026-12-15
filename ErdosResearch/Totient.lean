@@ -93,4 +93,29 @@ theorem erdos_409.parts.i.isLittleO (c : ℕ → ℕ)
 
 #print axioms erdos_409.parts.i.isLittleO
 
+
+/-- Search only the indices i with i² ≤ 16 n. -/
+def primeSteps (n : ℕ) : Finset ℕ :=
+  (Finset.range ((16 * n).sqrt + 1)).filter (fun i => ((φ · + 1)^[i] n).Prime)
+
+def erdos_409.parts.i.answer (n : ℕ) : ℕ :=
+  if h : (primeSteps n).Nonempty then (primeSteps n).min' h else 0
+
+/-- Bounded search computes the first hit. This gives no matching lower bound. -/
+theorem erdos_409.parts.i (n : ℕ) (hn : 0 < n) :
+    IsLeast { i | (φ · + 1)^[i] n |>.Prime } (erdos_409.parts.i.answer n) := by
+  obtain ⟨i, hi, hi'⟩ := prime_hit n hn
+  have hle : i ≤ (16 * n).sqrt := Nat.le_sqrt.mpr (by simpa only [sq] using hi')
+  have hne : (primeSteps n).Nonempty :=
+    ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le hle), hi⟩⟩
+  rw [erdos_409.parts.i.answer, dif_pos hne]
+  have hm := Finset.mem_filter.mp (Finset.min'_mem (primeSteps n) hne)
+  refine ⟨hm.2, ?_⟩
+  intro j hj
+  by_cases h : j < (16 * n).sqrt + 1
+  · exact Finset.min'_le _ _ (Finset.mem_filter.mpr ⟨Finset.mem_range.mpr h, hj⟩)
+  · exact (Finset.mem_range.mp hm.1).le.trans (le_of_not_gt h)
+
+#print axioms erdos_409.parts.i
+
 end Erdos409
