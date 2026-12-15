@@ -1,0 +1,4 @@
+Generators: [(0, 1), (1, 1), (5, 1), (3, 0), (21, 0), (14, 1), (22, 1)]
+Vertices: 48 degree: 7
+Pairs tested: 1128 maximum common neighbours: 1
+Edges: 168 four-cycles: 0
