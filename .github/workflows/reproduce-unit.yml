@@ -1,0 +1,50 @@
+name: Reproduce the unit fraction proofs for 282 and 308
+on:
+  push:
+    paths:
+      - 'bridges/282/Proof.lean'
+      - 'bridges/308/Proof.lean'
+      - 'scripts/extract_unit.py'
+      - '.github/workflows/reproduce-unit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 282
+            rev: 9f462120f7a12b6ebd0286a53bdbde1d7b4e3781
+          - id: 308
+            rev: aae19076afe4b8272ee9ad67ffa068c55c91943f
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: ilpauzner/formal-conjectures
+          ref: ${{ matrix.rev }}
+          path: source
+          sparse-checkout: FormalConjectures/ErdosProblems
+          persist-credentials: false
+      - name: Extract the definitions and proofs at the fixed revision
+        run: |
+          id=${{ matrix.id }}
+          python3 scripts/extract_unit.py "$id" "source/FormalConjectures/ErdosProblems/$id.lean" "Repro$id.lean"
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile the extracted proof and check the archived proposition
+        run: |
+          set -o pipefail
+          id=${{ matrix.id }}
+          lake env lean --version
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          lake env lean -o ".lake/build/lib/lean/Repro$id.olean" "Repro$id.lean"
+          lake env lean "bridges/$id/Proof.lean" 2>&1 | tee "$RUNNER_TEMP/bridge.log"
+          python3 scripts/check_bridge.py "bridges/$id/Proof.lean" "$RUNNER_TEMP/bridge.log"
