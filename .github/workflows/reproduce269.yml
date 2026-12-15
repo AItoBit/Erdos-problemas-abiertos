@@ -1,0 +1,34 @@
+name: Reproduce the two-prime disproof for 269
+on:
+  push:
+    paths:
+      - 'bridges/269/*.lean'
+      - 'scripts/extract269.py'
+      - '.github/workflows/reproduce269.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Fetch and verify the proof from Open Math Agents
+        run: |
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/f4f5b06e4fb237797ebfc55c52e8dd64e40471da/proofs/Erdos269.erdos_269.variants.rational.lean' -o "$RUNNER_TEMP/oma269.lean"
+          python3 scripts/extract269.py "$RUNNER_TEMP/oma269.lean" Repro269.lean
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile the extracted proof and check the archived proposition
+        run: |
+          set -o pipefail
+          id=269
+          lake env lean --version
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          lake env lean -o ".lake/build/lib/lean/Repro$id.olean" "Repro$id.lean"
+          lake env lean "bridges/$id/Proof.lean" 2>&1 | tee "$RUNNER_TEMP/bridge.log"
+          python3 scripts/check_bridge.py "bridges/$id/Proof.lean" "$RUNNER_TEMP/bridge.log"
