@@ -5,3 +5,4 @@ import ErdosResearch.Powers
 import ErdosResearch.Totient
 import ErdosResearch.Cover
 import ErdosResearch.Progressions
+import ErdosResearch.BadPrimes
