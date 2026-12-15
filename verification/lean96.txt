@@ -1,0 +1,7 @@
+Selected lines from https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49486313262/job/152341784090
+Commit 423853ca96eb339189e8b78bc86462e9d1d40080
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Build completed successfully (8707 jobs).
+'Archive96.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the axiom lists of all 1 results in Archive96.

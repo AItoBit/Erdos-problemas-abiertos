@@ -104,6 +104,66 @@ def contribution(n, name):
         summary, note = "casos finitos", str(n)
         if name == "Erdos1056.erdos_1056":
             submitted = PR+"10564"
+    if n in (39,40,41,44):
+        summary, note = "parcial", "39-44"
+    if n in (49,50,51,52):
+        summary, note = "parcial", "49-52"
+        if n == 49:
+            summary = "todos los prefijos hasta 100 millones"
+        if n == 51:
+            summary = "preimagen mínima certificada para dos valores"
+    if n in (59,60,61,64,65):
+        summary, note = "parcial", "59-65"
+        if n == 59 and name.endswith(".c4"):
+            summary, submitted = "cota inferior Lean y prepublicación externa", PR+"10570"
+        if n == 60:
+            summary, other = "refutación externa reproducida en Lean", PR+"9348"
+        if n == 65:
+            summary, submitted = "subcasos y referencia para parte menor grande", PR+"10571"
+    if n in (66,68,70,74,75,77,78,80):
+        summary, note = "parcial", "66-80"
+        if n == 66:
+            summary, submitted = "prueba externa reproducida en Lean, PR para límite uno", PR+"10574"
+        if n == 68:
+            summary = "denominadores hasta 10^10000 excluidos"
+        if n == 70 and name.endswith(".omega_one"):
+            summary, other = "refutación externa reproducida en Lean", PR+"7296"
+        if n == 74:
+            summary, submitted = "refutación externa reproducida en Lean", PR+"10572"
+        if n == 75:
+            summary = "resultado condicional"
+    if n in (81,82,85,86,87,89,91,94,96,98,99,100):
+        summary, note = "parcial", "81-100"
+        if n == 81:
+            summary, other = "manuscrito externo, formalización condicional", PR+"8215"
+        if n == 96:
+            summary, other = "refutación externa reproducida en Lean", PR+"8219"
+    if n in (101,102,103,104,107,114):
+        summary, note = "parcial", "101-114"
+        if n == 101 or (n == 102 and name.endswith(".five")):
+            summary = "equivalencia de 101 y 102.five"
+        if n == 114:
+            summary, submitted = "prueba Lean externa de Zhang", PR+"10573"
+    if n in (120,123,124,125,126,128,133,137):
+        summary, note = "parcial", "120-137"
+        if n == 123:
+            summary, other = "prueba externa reproducida en Lean", PR+"7427"
+        if n == 124:
+            summary, note = "familias certificadas, faltan los cuantificadores generales", "124"
+        if n == 125:
+            summary = "reducción a una pregunta de densidad superior"
+        if n == 137:
+            summary = "finitud de los pares candidatos en Lean"
+            if name.endswith(".multiple_powerful_factors"):
+                summary, other = "prueba externa reproducida en Lean", PR+"10476"
+    if n in (138,141,142,145,147,148) and not (n == 142 and name.endswith(".lower")):
+        note = "138-148"
+        summary = {138: "subsucesión de cocientes grandes",
+                   141: "equivalencia y criba hasta 10^9",
+                   142: "orden logarítmico y exclusión de escalas",
+                   145: "criterio equivalente de colas uniformes",
+                   147: "casos impares con pérdida explícita",
+                   148: "recurrencia inferior y comparación de escalas"}[n]
     if note:
         note = "research/"+note+".md"
         assert Path(note).is_file(), note

@@ -1,0 +1,11 @@
+bound 1000000000 count 50847534 last 999999937
+largest gap 282 after 436273009
+length 3 count 1328401 first 3
+length 4 count 72131 first 251
+length 5 count 85 first 9843019
+length 6 count 1 first 121174811
+length 7 count 0 first 0
+length 8 count 0 first 0
+length 9 count 0 first 0
+length 10 count 0 first 0
+length 11 count 0 first 0

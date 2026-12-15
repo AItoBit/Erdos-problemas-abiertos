@@ -149,6 +149,45 @@ theorem three_four_five {n : ℕ} (hn : 80 ≤ n) :
   obtain ⟨a,b,c,ha,hb,hc,h⟩ := hb n hn hl
   exact ⟨a+b, ⟨a, forget_cutoff ha, b, forget_cutoff hb, rfl⟩, c, forget_cutoff hc, h⟩
 
+/-- Only the first three positive powers can appear in a sum below 80. -/
+lemma small_digit {d a : ℕ} (hd : 3 ≤ d) (ha : a ∈ sumsOfDistinctPowers d 1) (hlt : a < 80) :
+    a = 0 ∨ a = d ∨ a = d^2 ∨ a = d^3 ∨ a = d+d^2 ∨ a = d+d^3 ∨
+    a = d^2+d^3 ∨ a = d+(d^2+d^3) := by
+  obtain ⟨s,hs,rfl⟩ := ha
+  have sub : s ⊆ ({1,2,3} : Finset ℕ) := by
+    intro i hi
+    have low := hs i hi
+    have le : d^i ≤ ∑ j ∈ s, d^j :=
+      Finset.single_le_sum (f := fun j => d^j) (fun _ _ => Nat.zero_le _) hi
+    have bound : i < 4 := by
+      by_contra! h
+      have hb : (3:ℕ)^4 ≤ d^i := by
+        exact (Nat.pow_le_pow_left hd 4).trans (Nat.pow_le_pow_right (by omega) h)
+      norm_num at hb
+      omega
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    omega
+  have he : s = ({1,2,3} : Finset ℕ).filter (· ∈ s) := by
+    ext x
+    simp only [Finset.mem_filter]
+    exact ⟨fun h => ⟨sub h, h⟩, And.right⟩
+  rw [he, Finset.sum_filter]
+  simp only [Finset.sum_insert (by decide : (1:ℕ) ∉ ({2,3} : Finset ℕ)),
+    Finset.sum_insert (by decide : (2:ℕ) ∉ ({3} : Finset ℕ)), Finset.sum_singleton, pow_one]
+  split_ifs <;> simp
+
+/-- Sharpness of the threshold. -/
+theorem missing_79 :
+    79 ∉ sumsOfDistinctPowers 3 1 + sumsOfDistinctPowers 4 1 + sumsOfDistinctPowers 5 1 := by
+  rintro ⟨x, ⟨a,ha,b,hb,rfl⟩, c,hc,h⟩
+  have ha' := small_digit (by decide : 3 ≤ 3) ha (by omega)
+  have hb' := small_digit (by decide : 3 ≤ 4) hb (by omega)
+  have hc' := small_digit (by decide : 3 ≤ 5) hc (by omega)
+  norm_num at ha' hb' hc'
+  omega
+
+#print axioms small_digit
+#print axioms missing_79
 #print axioms extend_digit
 #print axioms next3
 #print axioms next4
