@@ -57,7 +57,7 @@ lemma energy_circle {S : Finset Point} (hS : S.Nonempty) {x y : Point}
   rw [← he]
   simp only [sqDist, center]
   field_simp
-  <;> ring
+  ring
 
 /-- Distances to two different centres and the side of their line determine a point. -/
 lemma two_centers {o p x y : Point} (hop : o ≠ p)

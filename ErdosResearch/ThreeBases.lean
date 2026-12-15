@@ -90,7 +90,9 @@ lemma seed : Covers (Rep 7 6 5) 3156 := by
   have h15 := lift_bits (next5 (i := 7) (j := 6) (k := 4) (by decide)) h14
   let M : ℕ := addColumn 625 (addColumn 125 (addColumn 25 (addColumn 5 (addColumn 1024 (addColumn 256 (addColumn 64 (addColumn 16 (addColumn 4 (addColumn 729 (addColumn 243 (addColumn 81 (addColumn 27 (addColumn 9 (addColumn 3 (1)))))))))))))))
   let R : ℕ := (2^3077-1) <<< 80
-  have cert : M &&& R = R := by rfl
+  have cert : M &&& R = R := by
+    dsimp only [M, R]
+    decide +kernel
   intro n hn hu
   have hr : R.testBit n = true := by
     simp only [R, Nat.testBit_shiftLeft, Nat.testBit_two_pow_sub_one, Bool.and_eq_true,
