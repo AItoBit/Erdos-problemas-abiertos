@@ -166,6 +166,28 @@ def contribution(n, name):
                    148: "recurrencia inferior y comparación de escalas"}[n]
     if n == 148:
         submitted = PR+"10575"
+    if n in (151,153,155,158,159,160,161,162,165,168,170):
+        note = "151-170"
+        summary = {151: "parcial, condiciones sobre grados y triángulos",
+                   153: "criterio suficiente en escalas diádicas",
+                   155: "k = 2 en Lean y densidad cero de excepciones para k fijo",
+                   158: "traslaciones de un mismo conjunto de Sidon",
+                   159: "cota cuadrática, falta ahorrar una potencia",
+                   160: "comparación asintótica",
+                   161: "reducción al extremo cero para triples",
+                   162: "equivalencia para el parámetro cero",
+                   165: "equivalencia por inversión con el 151",
+                   168: "intervalo racional y restricción del denominador",
+                   170: "mínimos exactos de 0 a 30"}[n]
+        if n == 160:
+            if name.endswith(".better_upper"):
+                summary, other = "prueba externa reproducida en Lean", PR+"9325"
+            else:
+                summary, other = "deducción escrita de Bloom y Sisask", PR+"8284"
+        if n == 168:
+            note = "168"
+            if name.endswith(".i"):
+                summary, submitted = "fórmula externa y acotación independiente", PR+"10576"
     if note:
         note = "research/"+note+".md"
         assert Path(note).is_file(), note
