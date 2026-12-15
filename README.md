@@ -2,11 +2,11 @@
 
 [Seguimiento de las 813 declaraciones](seguimiento.csv) · [Índice de los 522 problemas](INDICE.md) · [Código Lean](ErdosResearch) · [Bibliografía inicial](research/consensus.md) · [Segunda revisión](research/consensus-2.md) · [Comprobaciones](verification/round2.md)
 
-**15 de diciembre de 2026.** El archivo original agrupaba 813 declaraciones de investigación en 522 números. Hay notas, cálculos o referencias específicas para **193 declaraciones de 146 números**. Quedan **620 declaraciones sin estudio matemático individual** en este proyecto. Algunos resultados parciales tratan casos finitos, otros dependen de hipótesis que se indican en la tabla. El recuento de lemas compilados incluye pasos auxiliares y reproducciones de pruebas previas.
+**15 de diciembre de 2026.** El archivo original agrupaba 813 declaraciones de investigación en 522 números. Hay notas, cálculos o referencias específicas para **205 declaraciones de 155 números**. Quedan **608 declaraciones sin estudio matemático individual** en este proyecto. Algunos resultados parciales tratan casos finitos, otros dependen de hipótesis que se indican en la tabla. El recuento de lemas compilados incluye pasos auxiliares y reproducciones de pruebas previas.
 
 ## Cómo leer los resultados
 
-[Resultados verificados](verification/resultados.csv) reúne **122 resultados Lean**. Los primeros **19** corresponden a declaraciones distintas del índice según la revisión matemática. Hay 6 respuestas afirmativas, 7 negativas y 6 respuestas a preguntas que pedían una función, una cota o una clasificación. Las demás filas incluyen lemas, comprobaciones finitas y extensiones. Cada fila enlaza el código en la revisión compilada y el registro de dependencias.
+[Resultados verificados](verification/resultados.csv) reúne **131 resultados Lean**. Los primeros **19** corresponden a declaraciones distintas del índice según la revisión matemática. Hay 6 respuestas afirmativas, 7 negativas y 6 respuestas a preguntas que pedían una función, una cota o una clasificación. Las demás filas incluyen lemas, comprobaciones finitas y extensiones. Cada fila enlaza el código en la revisión compilada y el registro de dependencias.
 
 Las respuestas incluyen reproducciones y aplicaciones de trabajos anteriores. En particular, el 409 ofrece cotas explícitas sin determinar el orden óptimo. El 422 acota toda solución total que satisfaga la recurrencia, y deja abierta su existencia. En el 174, las dos refutaciones niegan las afirmaciones universales. Los nombres de los resultados se cotejan con los registros mediante `python3 scripts/coverage.py`. La correspondencia matemática de los enunciados se revisa por separado.
 
@@ -14,7 +14,7 @@ Las respuestas incluyen reproducciones y aplicaciones de trabajos anteriores. En
 
 ## Tercera ronda
 
-Esta ronda añade 38 declaraciones y completa la primera revisión individual de la selección hasta el 238. La primera pendiente es [241](enunciados/0241.md). Las dos últimas rondas añaden en conjunto 108 declaraciones con algún trabajo documentado. La columna `trabajo` del [seguimiento](seguimiento.csv) indica el alcance en cada caso. Una referencia, un lema auxiliar o una comprobación finita no cuentan como una solución general.
+Esta ronda añade 50 declaraciones y completa la primera revisión individual de la selección hasta el 261. La primera pendiente es [263](enunciados/0263.md). Las dos últimas rondas añaden en conjunto 120 declaraciones con algún trabajo documentado. La columna `trabajo` del [seguimiento](seguimiento.csv) indica el alcance en cada caso. Una referencia, un lema auxiliar o una comprobación finita no cuentan como una solución general.
 
 | Erdős | Resultado y alcance | Evidencia |
 |---|---|---|
@@ -26,6 +26,10 @@ Esta ronda añade 38 declaraciones y completa la primera revisión individual de
 | 205 y 208 | Hasta cien millones se encuentran 2.038 excepciones impares en el 205. El mayor salto completo entre enteros libres de cuadrados es 10. | [Criba](research/check205.cpp) · [Registro](verification/check205.txt) |
 | 217 | Lean certifica distancias y determinantes para tamaños de 1 a 8. Para 9 se descartan dos retículos con diámetro a lo sumo 7 mediante búsqueda finita. | [Lean](ErdosResearch/Crescent.lean) · [Alcance geométrico](research/217-238.md) |
 | 218 y 234 | Las dos preguntas de densidad del 218 son equivalentes. En el 234 bastaría probar existencia para umbrales racionales. Ambas deducciones usan una criba y se detallan por escrito. | [Argumentos](research/217-238.md) · [Recuentos](verification/check218.txt) |
+| 241 | Se determinaron los máximos exactos de orden 3 hasta $N=100$. El primer conjunto de tamaño 7 aparece en $N=83$. | [Tabla](verification/check241.txt) · [Método](research/241-257.md) |
+| 242 | Para $n>2$ con $n\not\equiv1\pmod{24}$ hay una expansión de $4/n$ en tres fracciones unitarias distintas. La variante de Schinzel se cumple para numeradores 1, 2 y 3. | [Lean](ErdosResearch/Fractions.lean) · [Fórmulas](research/241-257.md) |
+| 249 y 251 | Se descartan los denominadores hasta $10^{10000}$ en ambas series. La irracionalidad sigue pendiente. | [Cálculo](research/check249.py) · [Registro](verification/check249.txt) |
+| 261 | Se verificaron descomposiciones finitas para cada entero de 1 a 1.000.000. El número 1 tiene al menos 32.768 representaciones infinitas distintas. La prueba escrita usa 15 decisiones binarias comprobadas mediante dos recurrencias. Falta demostrar la existencia de un racional con un continuo de representaciones. | [Pruebas](research/261.md) · [Barrido](verification/check261.txt) · [Bifurcaciones](verification/branch261.txt) |
 
 ## Segunda ronda
 
@@ -96,6 +100,8 @@ Se conserva la numeración del archivo original, incluidos sus saltos. Los núme
 - [174](research/174.md) detalla las tres variantes de configuraciones de Ramsey y los autores de las pruebas usadas.
 - [188 a 213](research/188-213.md) incluyen dos familias de exponentes del 203, las excepciones impares del 205 y la implicación del 212 al 213.
 - [217 a 238](research/217-238.md) incluyen los certificados geométricos, la densidad nula de empates del 218 y una reducción del 234 a umbrales racionales.
+- [241 a 257](research/241-257.md) estudian conjuntos con sumas distintas, fracciones unitarias, densidad y series.
+- [261](research/261.md) separa las descomposiciones finitas de las infinitas y relaciona la segunda pregunta con la sucesión A064456.
 - [510](research/510.md) y [995 y 996](research/995-996.md) explican los contraejemplos y sus cuantificadores.
 - [1142](research/1142.md) contiene una criba exacta para $2<n<2^{110}$. Los únicos valores hallados son $4,7,15,21,45,75,105$. La pregunta de infinitud sigue sin resolverse aquí.
 
@@ -105,7 +111,7 @@ Se conserva la numeración del archivo original, incluidos sus saltos. Los núme
 
 | Proyecto | Comprobación | Registro |
 |---|---|---|
-| Lean 4.34.1 y Mathlib | 95 declaraciones en 19 módulos, incluidas las 18 de la reproducción del 786(i). | [Compilación](https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49498453485) · [Axiomas](verification/lean.txt) |
+| Lean 4.34.1 y Mathlib | 104 declaraciones en 20 módulos, incluidas las 18 de la reproducción del 786(i). | [Compilación](https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49500068220) · [Axiomas](verification/lean.txt) |
 | Lean 4.36.0 y el proyecto de vinnor | Cinco declaraciones, incluidas las tres conclusiones del 18. El flujo recompila el teorema externo en una revisión fija. | [Compilación](https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49484155345) · [Axiomas](verification/lean18.txt) |
 
 Los [proyectos de las rondas segunda y tercera](verification/round2.md) se comprueban por separado por sus distintas versiones de Lean y Mathlib. En las comprobaciones superadas, las dependencias se limitan a `propext`, `Classical.choice` y `Quot.sound`. Los ocho certificados del 217 no dependen de ningún axioma. Las pruebas compiladas aquí no contienen `sorry` ni añaden axiomas. Las firmas originales en Markdown y los proyectos citados tienen su propio alcance.
@@ -119,7 +125,7 @@ lake build 2>&1 | tee /tmp/erdos-build.log
 python3 scripts/check_lean.py /tmp/erdos-build.log
 ```
 
-El [problema 18](research/18.md) usa un entorno separado por la versión de Mathlib. Para repetir los nueve cálculos y pruebas de Python, con NumPy y SymPy instalados, ejecutar `python3 scripts/replay.py`. Los seis cálculos adicionales se reproducen con `python3 scripts/replay2.py` y un compilador C++17. Para los certificados del 168 al 238 se usa `python3 scripts/replay3.py` con Python 3.10 o posterior y C++17. Los tres programas contrastan los resultados con los registros guardados.
+El [problema 18](research/18.md) usa un entorno separado por la versión de Mathlib. Para repetir los nueve cálculos y pruebas de Python, con NumPy y SymPy instalados, ejecutar `python3 scripts/replay.py`. Los seis cálculos adicionales se reproducen con `python3 scripts/replay2.py` y un compilador C++17. Para los certificados del 168 al 261 se usa `python3 scripts/replay3.py` con Python 3.10 o posterior y C++17. Los tres programas contrastan los resultados con los registros guardados.
 
 ## Fuentes y licencia
 

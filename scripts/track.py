@@ -221,6 +221,27 @@ def contribution(n, name):
                    238: "todo c₁ para c₂ menor que 2, c₁ pequeño en general"}[n]
         if n == 218 and name.endswith(".infinite_equal_prime_gap"):
             summary = "equivalencia con 141 para ternas y recuento finito"
+    if n in (241,242,243,244,247,249,251,257):
+        note = "241-257"
+        summary = {241: "máximos exactos de orden 3 hasta N = 100",
+                   242: "23 clases de residuos módulo 24 en Lean",
+                   243: "criterio suficiente de producto acotado",
+                   244: "raíces de enteros y perturbaciones acotadas",
+                   247: "irracionalidad y trascendencia bajo separación adicional",
+                   249: "denominadores hasta 10^10000 excluidos",
+                   251: "denominadores hasta 10^10000 excluidos",
+                   257: "criterio por mínimo común múltiplo y cadenas de divisibilidad"}[n]
+        if n == 241 and name.endswith(".generalization"):
+            summary = "máximos exactos de órdenes 4 a 6 hasta N = 120"
+        if n == 242:
+            if name.endswith(".schinzel_generalization"):
+                summary = "numeradores 1 a 3 en Lean y familias con numerador variable"
+            else:
+                other = PR+"8774"
+    if n == 261:
+        note = "261"
+        summary = ("descomposiciones finitas para 1 ≤ n ≤ 1000000"
+                   if name.endswith(".ii") else "al menos 32768 representaciones infinitas de 1")
     if note:
         note = "research/"+note+".md"
         assert Path(note).is_file(), note
