@@ -7,7 +7,7 @@ Source (Apache License, Version 2.0, included in LICENSE):
 https://github.com/WoshuaJolk/jig-verifier/blob/f8b1f084d62fcfa81ae9c26000cd04da51a865a4/Submissions/Erdos786DistinctDensityRefuted/BadPrimes.lean
 
 Changes for this reproduction: provenance, namespace, an explicit statement
-with definitions expanded, and dependency checks for all named results.
+with definitions expanded, updated conditional rewrite names, and dependency checks for all named results.
 The source comment on the problem's status refers to the original submission.
 The formal proof below concerns natural density in part (i) only.
 -/
@@ -277,7 +277,7 @@ lemma double_inter_bound (A : Set ℕ) (N : ℕ) (S : Finset ℕ)
     intro p hp q hq
     by_cases he : p=q
     · subst q
-      rw [Finset.inter_self, if_pos rfl]
+      rw [Finset.inter_self, ite_eq_left rfl]
       have hc : (dilated A N p).card ≤ N/p := by
         rw [← card_multiples_Icc]
         exact Finset.card_le_card (dilated_subset (hS p hp).pos)
@@ -286,7 +286,7 @@ lemma double_inter_bound (A : Set ℕ) (N : ℕ) (S : Finset ℕ)
           _ ≤ ((N/p:ℕ):ℝ) := by exact_mod_cast hc
           _ ≤ _ := Nat.cast_div_le
       exact hc'.trans (le_add_of_nonneg_right (by positivity))
-    · rw [if_neg he, zero_add]
+    · rw [ite_eq_right he, zero_add]
       have hc := card_dilated_inter_le (A:=A) (N:=N) (hS p hp) (hS q hq) he
       calc
         ((dilated A N p ∩ dilated A N q).card : ℝ) ≤ ((N/(p*q):ℕ):ℝ) := by exact_mod_cast hc

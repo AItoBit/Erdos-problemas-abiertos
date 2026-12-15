@@ -108,7 +108,7 @@ theorem erdos_409.parts.i (n : ℕ) (hn : 0 < n) :
   have hle : i ≤ (16 * n).sqrt := Nat.le_sqrt.mpr (by simpa only [sq] using hi')
   have hne : (primeSteps n).Nonempty :=
     ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le hle), hi⟩⟩
-  rw [erdos_409.parts.i.answer, dif_pos hne]
+  rw [erdos_409.parts.i.answer, dite_eq_left hne]
   have hm := Finset.mem_filter.mp (Finset.min'_mem (primeSteps n) hne)
   refine ⟨hm.2, ?_⟩
   intro j hj
