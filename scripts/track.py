@@ -188,6 +188,29 @@ def contribution(n, name):
             note = "168"
             if name.endswith(".i"):
                 summary, submitted = "fórmula externa y acotación independiente", PR+"10576"
+    if n == 155:
+        submitted = PR+"10578"
+    if n == 174:
+        note = "174"
+        if name.endswith(".graham"):
+            summary, other = "refutación externa reproducida en Lean", PR+"7706"
+        else:
+            submitted = PR+"10580"
+            summary = ("refutación de Leader–Russell–Walters en Lean"
+                       if name.endswith(".leader_russell_walters") else
+                       "clasificación transferida a conjuntos en Lean")
+    if n in (188,195,197,200,203,205,208,211,212,213):
+        note = "188-213"
+        summary = {188: "equivalencia por compacidad para cada longitud",
+                   195: "infinitas ternas con ancla fijada",
+                   197: "condición necesaria en cada parte de la partición",
+                   200: "inversión y cota logarítmica",
+                   203: "dos familias infinitas y certificado hasta 64 en ambos exponentes",
+                   205: "2038 excepciones impares hasta 10^8",
+                   208: "implicaciones entre cotas y criba hasta 10^8",
+                   211: "cota de un sexto en dos rangos de colinealidad",
+                   212: "implicación de 212 a 213",
+                   213: "deducción condicional a partir de 212"}[n]
     if note:
         note = "research/"+note+".md"
         assert Path(note).is_file(), note

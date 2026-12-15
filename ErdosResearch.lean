@@ -16,3 +16,4 @@ import ErdosResearch.ThreeBases
 import ErdosResearch.Window
 import ErdosResearch.Kite
 import ErdosResearch.Strips
+import ErdosResearch.Crescent

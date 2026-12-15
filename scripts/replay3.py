@@ -1,4 +1,4 @@
-"""Recompute both Erdős 168 certificates and the exact small ruler table for 170."""
+"""Recompute the finite certificates for Erdős 168, 170, 203, 205 and 208."""
 from pathlib import Path
 import subprocess
 import sys
@@ -16,3 +16,9 @@ with tempfile.TemporaryDirectory() as work:
     verify([binary], "verification/check168.txt")
 verify([sys.executable, "research/interval168.py"], "verification/interval168.txt")
 verify([sys.executable, "research/check170.py"], "verification/check170.txt")
+verify([sys.executable, "research/check203.py"], "verification/check203.txt")
+subprocess.run([sys.executable, "research/thresholds.py"], check=True)
+with tempfile.TemporaryDirectory() as work:
+    binary = str(Path(work) / "sieve")
+    subprocess.run(["c++", "-std=c++17", "-O3", "research/check205.cpp", "-o", binary], check=True)
+    verify([binary], "verification/check205.txt")
