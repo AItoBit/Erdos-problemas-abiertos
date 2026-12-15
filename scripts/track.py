@@ -2,6 +2,7 @@
 import argparse
 import csv
 import hashlib
+import json
 import re
 from collections import Counter
 from pathlib import Path
@@ -32,6 +33,11 @@ with open("research/external.csv", encoding="utf-8") as src:
 names = {x["declaracion_lean"] for x in rows}
 assert len(rows) == len(names) == 813 and len({x["problema"] for x in rows}) == 522
 assert ext.keys() <= names and len(ext) == 41
+
+round4 = json.loads(Path("research/round4.json").read_text(encoding="utf-8"))
+assert len(round4) == 50 and set(round4) == {
+    r["declaracion_lean"] for r in rows if 263 <= int(r["problema"]) <= 326
+}
 
 def compare(row):
     """Compare signature text and category, without claiming semantic equality."""
@@ -242,6 +248,10 @@ def contribution(n, name):
         note = "261"
         summary = ("descomposiciones finitas para 1 ≤ n ≤ 1000000"
                    if name.endswith(".ii") else "al menos 32768 representaciones infinitas de 1")
+    if name in round4:
+        summary, note, own, prior = round4[name]
+        submitted = PR + str(own) if own else ""
+        other = PR + str(prior) if prior else other
     if note:
         note = "research/"+note+".md"
         assert Path(note).is_file(), note

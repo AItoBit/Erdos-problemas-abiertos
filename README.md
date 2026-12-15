@@ -2,19 +2,35 @@
 
 [Seguimiento de las 813 declaraciones](seguimiento.csv) · [Índice de los 522 problemas](INDICE.md) · [Código Lean](ErdosResearch) · [Bibliografía inicial](research/consensus.md) · [Segunda revisión](research/consensus-2.md) · [Comprobaciones](verification/round2.md)
 
-**15 de diciembre de 2026.** El archivo original agrupaba 813 declaraciones de investigación en 522 números. Hay notas, cálculos o referencias específicas para **205 declaraciones de 155 números**. Quedan **608 declaraciones sin estudio matemático individual** en este proyecto. Algunos resultados parciales tratan casos finitos, otros dependen de hipótesis que se indican en la tabla. El recuento de lemas compilados incluye pasos auxiliares y reproducciones de pruebas previas.
+**15 de diciembre de 2026.** El archivo original agrupaba 813 declaraciones de investigación en 522 números. Hay notas, cálculos o referencias específicas para **255 declaraciones de 184 números**. Quedan **558 declaraciones sin estudio matemático individual** en este proyecto. Algunos resultados parciales tratan casos finitos, otros dependen de hipótesis que se indican en la tabla. El recuento de lemas compilados incluye pasos auxiliares y reproducciones de pruebas previas.
 
 ## Cómo leer los resultados
 
-[Resultados verificados](verification/resultados.csv) reúne **131 resultados Lean**. Los primeros **19** corresponden a declaraciones distintas del índice según la revisión matemática. Hay 6 respuestas afirmativas, 7 negativas y 6 respuestas a preguntas que pedían una función, una cota o una clasificación. Las demás filas incluyen lemas, comprobaciones finitas y extensiones. Cada fila enlaza el código en la revisión compilada y el registro de dependencias.
+[Resultados verificados](verification/resultados.csv) reúne **140 resultados Lean**. Los primeros **22** corresponden a declaraciones distintas del índice según la revisión matemática. Hay 7 respuestas afirmativas, 9 negativas y 6 respuestas a preguntas que pedían una función, una cota o una clasificación. Las demás filas incluyen lemas, comprobaciones finitas y extensiones. Cada fila enlaza el código en la revisión compilada y el registro de dependencias.
 
 Las respuestas incluyen reproducciones y aplicaciones de trabajos anteriores. En particular, el 409 ofrece cotas explícitas sin determinar el orden óptimo. El 422 acota toda solución total que satisfaga la recurrencia, y deja abierta su existencia. En el 174, las dos refutaciones niegan las afirmaciones universales. Los nombres de los resultados se cotejan con los registros mediante `python3 scripts/coverage.py`. La correspondencia matemática de los enunciados se revisa por separado.
 
-[Las trece propuestas a Formal Conjectures](#contribuciones-a-formal-conjectures) tienen su propio alcance y su propia verificación. Algunas actualizan referencias o incorporan resultados parciales. La aprobación corresponde a los revisores del proyecto.
+[Las quince propuestas a Formal Conjectures](#contribuciones-a-formal-conjectures) tienen su propio alcance y su propia verificación. Algunas actualizan referencias o incorporan resultados parciales. La aprobación corresponde a los revisores del proyecto.
+
+## Cuarta ronda con Lema
+
+La [revisión del catálogo](verification/lema-index.csv) cotejó las 813 firmas de origen. Se dedicó un estudio individual a otras **50 declaraciones de 29 problemas** entre el 263 y el 326. La primera pendiente en la selección es la del [329](enunciados/0329.md).
+
+| Problema | Resultado de la ronda | Prueba o cálculo |
+|---|---|---|
+| 263(i) | Dos criterios suficientes de irracionalidad. Lean comprueba que la recurrencia desplazada no puede seguir a la de cuadrados con error relativo que tienda a cero. | [Nota](research/263.md) · [Lean](ErdosResearch/ReciprocalTail.lean) |
+| 269 | El caso de los primos 2 y 3 refuta la variante de racionalidad universal. Se reproduce la prueba de Open Math Agents de timlantin basada en la factorización de Steve Fan. | [Lean](bridges/269/Proof.lean) · [Dependencias](verification/lean269.txt) |
+| 273 y 274 | El mayor primo de un recubrimiento del 273 tendría que ser al menos 101. En el 274 se reducen ambas preguntas al caso finito. | [Pruebas](research/264-279.md) |
+| 276 | Se demuestra la equivalencia con evitar simultáneamente cualquier conjunto finito de primos. Lema encontró además un invariante de grado cuatro, comprobado en Lean. | [Lean](ErdosResearch/LucasCover.lean) · [Registro de Lema](verification/lema.json) |
+| 282 y 308 | Se reprodujeron dos pruebas de Ilia Pauzner. La variante de Graham falla para 1/119 y los enteros positivos representables del 308 forman un intervalo para cada N. | [Lean del 282](bridges/282/Proof.lean) · [Lean del 308](bridges/308/Proof.lean) |
+| 287, 288 y 291 | Para el 287 se verifican hasta 28 términos. La variante existencial del 288 equivale a la de tres intervalos. Para el 291 se cuentan 138 902 casos hasta un millón. | [Nota](research/282-308.md) · [Lean del 288](ErdosResearch/IntegralIntervals.lean) |
+| 311 a 326 | Entre otros resultados, se obtiene el mínimo del 311 para N = 40 y los máximos 12 y 16 del 319 y el 321 para N = 22. | [Argumentos](research/311-326.md) · [Cálculos](verification/check_lema.txt) |
+
+Las tres respuestas completas añadidas son **reproducciones atribuidas** de variantes concretas. Las PR nuevas del 276 y del 288 aportan reducciones y mantienen abiertas las preguntas. [Método, fuentes y controles de esta ronda](verification/round4.md).
 
 ## Tercera ronda
 
-Esta ronda añade 50 declaraciones y completa la primera revisión individual de la selección hasta el 261. La primera pendiente es [263](enunciados/0263.md). Las dos últimas rondas añaden en conjunto 120 declaraciones con algún trabajo documentado. La columna `trabajo` del [seguimiento](seguimiento.csv) indica el alcance en cada caso. Una referencia, un lema auxiliar o una comprobación finita no cuentan como una solución general.
+Esta ronda añade 50 declaraciones y completa la primera revisión individual de la selección hasta el 261. Al terminar esa revisión quedaba pendiente el [263](enunciados/0263.md). Las rondas segunda y tercera añaden en conjunto 120 declaraciones con algún trabajo documentado. La columna `trabajo` del [seguimiento](seguimiento.csv) indica el alcance en cada caso. Una referencia, un lema auxiliar o una comprobación finita no cuentan como una solución general.
 
 | Erdős | Resultado y alcance | Evidencia |
 |---|---|---|
@@ -63,7 +79,7 @@ Hay una nota individual o una referencia para cada enunciado incluido en la sele
 
 ## Contribuciones a Formal Conjectures
 
-Las trece propuestas se enviaron en inglés y se limitan a los resultados indicados. Los enlaces muestran el estado de cada revisión. Las pruebas largas se documentan mediante sus fuentes.
+Las quince propuestas se enviaron en inglés y se limitan a los resultados indicados. Los enlaces muestran el estado de cada revisión. Las pruebas largas se documentan mediante sus fuentes.
 
 | Problema | Propuesta | Compilación de Formal Conjectures |
 |---|---|---|
@@ -78,6 +94,8 @@ Las trece propuestas se enviaron en inglés y se limitan a los resultados indica
 | 155 | [PR 10578](https://github.com/google-deepmind/formal-conjectures/pull/10578) demuestra en Lean la cota para dos pasos en conjuntos de Sidon. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49493626190) |
 | 168 | [PR 10576](https://github.com/google-deepmind/formal-conjectures/pull/10576) cita la fórmula explícita de Li, Li y Yang para la densidad. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49493210660) |
 | 174 | [PR 10580](https://github.com/google-deepmind/formal-conjectures/pull/10580) incorpora el criterio tensorial y corrige el alcance de la negación de Leader–Russell–Walters. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49495724302) |
+| 276 | [PR 10587](https://github.com/google-deepmind/formal-conjectures/pull/10587) caracteriza la obstrucción mediante conjuntos finitos de primos. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49511497613) |
+| 288 | [PR 10588](https://github.com/google-deepmind/formal-conjectures/pull/10588) reduce la variante existencial a tres intervalos. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49511504294) |
 | 409 | [PR 10566](https://github.com/google-deepmind/formal-conjectures/pull/10566) añade una cota cuantitativa para la terminación. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49482024844) |
 | 1056 | [PR 10564](https://github.com/google-deepmind/formal-conjectures/pull/10564) verifica tres casos y corrige la notación del enunciado. | [Acciones](https://github.com/google-deepmind/formal-conjectures/actions/runs/49481095251) |
 
@@ -102,6 +120,9 @@ Se conserva la numeración del archivo original, incluidos sus saltos. Los núme
 - [217 a 238](research/217-238.md) incluyen los certificados geométricos, la densidad nula de empates del 218 y una reducción del 234 a umbrales racionales.
 - [241 a 257](research/241-257.md) estudian conjuntos con sumas distintas, fracciones unitarias, densidad y series.
 - [261](research/261.md) separa las descomposiciones finitas de las infinitas y relaciona la segunda pregunta con la sucesión A064456.
+- [263](research/263.md) y [264 a 279](research/264-279.md) tratan series, familias de conjuntos y recubrimientos.
+- [282 a 308](research/282-308.md) comparan los algoritmos voraces, los intervalos y las condiciones aritméticas.
+- [311 a 326](research/311-326.md) distinguen relaciones mínimas, subsumas distintas y multiplicidades de representaciones.
 - [510](research/510.md) y [995 y 996](research/995-996.md) explican los contraejemplos y sus cuantificadores.
 - [1142](research/1142.md) contiene una criba exacta para $2<n<2^{110}$. Los únicos valores hallados son $4,7,15,21,45,75,105$. La pregunta de infinitud sigue sin resolverse aquí.
 
@@ -111,7 +132,7 @@ Se conserva la numeración del archivo original, incluidos sus saltos. Los núme
 
 | Proyecto | Comprobación | Registro |
 |---|---|---|
-| Lean 4.34.1 y Mathlib | 104 declaraciones en 20 módulos, incluidas las 18 de la reproducción del 786(i). | [Compilación](https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49500068220) · [Axiomas](verification/lean.txt) |
+| Lean 4.34.1 y Mathlib | 110 declaraciones en 23 módulos, incluidas las 18 de la reproducción del 786(i). | [Compilación](https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49509604033) · [Axiomas](verification/lean.txt) |
 | Lean 4.36.0 y el proyecto de vinnor | Cinco declaraciones, incluidas las tres conclusiones del 18. El flujo recompila el teorema externo en una revisión fija. | [Compilación](https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49484155345) · [Axiomas](verification/lean18.txt) |
 
 Los [proyectos de las rondas segunda y tercera](verification/round2.md) se comprueban por separado por sus distintas versiones de Lean y Mathlib. En las comprobaciones superadas, las dependencias se limitan a `propext`, `Classical.choice` y `Quot.sound`. Los ocho certificados del 217 no dependen de ningún axioma. Las pruebas compiladas aquí no contienen `sorry` ni añaden axiomas. Las firmas originales en Markdown y los proyectos citados tienen su propio alcance.
@@ -125,7 +146,7 @@ lake build 2>&1 | tee /tmp/erdos-build.log
 python3 scripts/check_lean.py /tmp/erdos-build.log
 ```
 
-El [problema 18](research/18.md) usa un entorno separado por la versión de Mathlib. Para repetir los nueve cálculos y pruebas de Python, con NumPy y SymPy instalados, ejecutar `python3 scripts/replay.py`. Los seis cálculos adicionales se reproducen con `python3 scripts/replay2.py` y un compilador C++17. Para los certificados del 168 al 261 se usa `python3 scripts/replay3.py` con Python 3.10 o posterior y C++17. Los tres programas contrastan los resultados con los registros guardados.
+El [problema 18](research/18.md) usa un entorno separado por la versión de Mathlib. Para repetir los nueve cálculos y pruebas de Python, con NumPy y SymPy instalados, ejecutar `python3 scripts/replay.py`. Los seis cálculos adicionales se reproducen con `python3 scripts/replay2.py` y un compilador C++17. Para los certificados del 168 al 261 se usa `python3 scripts/replay3.py` con Python 3.10 o posterior y C++17. Para la cuarta ronda, ejecutar `python3 scripts/replay4.py` con Python 3.11 o posterior. Los cuatro programas contrastan los resultados con los registros guardados.
 
 ## Fuentes y licencia
 

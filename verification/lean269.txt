@@ -1,0 +1,6 @@
+Selected lines from https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49512143989/job/152429367099
+Commit 4afeabb3d071f9ecf0723dd5fb3d4ff8175f2a92
+
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+'Archive269.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the axiom lists of all 1 results in Archive269.

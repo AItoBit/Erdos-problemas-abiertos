@@ -1,0 +1,302 @@
+{
+  "Erdos263.erdos_263.parts.i": [
+    "dos criterios de irracionalidad y obstrucción discreta verificada en Lean",
+    "263",
+    null,
+    null
+  ],
+  "Erdos264.erdos_264.parts.ii": [
+    "dimensión de Hausdorff cero para el conjunto de sumas posibles",
+    "264-279",
+    null,
+    null
+  ],
+  "Erdos267.erdos_267.variants.generalisation_ratio_limit_to_infinity": [
+    "criterio de separación de índices por subsucesiones",
+    "264-279",
+    null,
+    null
+  ],
+  "Erdos269.erdos_269.variants.irrational": [
+    "fórmula del mcm de los números con factores en P, falta la universal",
+    "264-279",
+    null,
+    null
+  ],
+  "Erdos269.erdos_269.variants.rational": [
+    "refutación para P = {2,3} de Open Math Agents reproducida en Lean",
+    "264-279",
+    null,
+    8501
+  ],
+  "Erdos270.erdos_270.variants.monotone": [
+    "irracionalidad bajo una condición de salto factorial",
+    "264-279",
+    null,
+    null
+  ],
+  "Erdos272.erdos_272": [
+    "familia estrella y máximo para N ≤ 3, a partir de la PR 8917",
+    "264-279",
+    null,
+    8917
+  ],
+  "Erdos272.erdos_272.variants.szabo_strong": [
+    "reducción a la cota superior mediante la familia estrella",
+    "264-279",
+    null,
+    8917
+  ],
+  "Erdos273.erdos_273": [
+    "paridad y teorema chino del resto exigen un primo máximo ≥ 101",
+    "264-279",
+    null,
+    null
+  ],
+  "Erdos274.erdos_274": [
+    "reducción al caso finito y exclusión de grupos de orden potencia de primo",
+    "264-279",
+    null,
+    null
+  ],
+  "Erdos274.herzog_schonheim": [
+    "reducción a índices finitos y al cociente finito",
+    "264-279",
+    null,
+    null
+  ],
+  "Erdos276.erdos_276": [
+    "equivalencia de cobertura e invariante de grado cuatro en Lean",
+    "264-279",
+    10587,
+    null
+  ],
+  "Erdos279.erdos_279": [
+    "divergencia necesaria de la suma de inversos de los primos usados",
+    "264-279",
+    null,
+    null
+  ],
+  "Erdos282.erdos_282": [
+    "familias de una y dos fracciones para impares",
+    "282-308",
+    null,
+    null
+  ],
+  "Erdos282.erdos_282.variants.general": [
+    "criterio exacto para certificar una lista de terminación",
+    "282-308",
+    null,
+    null
+  ],
+  "Erdos282.erdos_282.variants.graham": [
+    "contraejemplo 1/119 de Pauzner reproducido en Lean",
+    "282-308",
+    null,
+    7716
+  ],
+  "Erdos282.erdos_282.variants.sq": [
+    "familias con terminación en ambos intervalos",
+    "282-308",
+    null,
+    null
+  ],
+  "Erdos287.erdos_287": [
+    "exclusión exhaustiva de contraejemplos de hasta 28 términos",
+    "282-308",
+    null,
+    null
+  ],
+  "Erdos287.erdos_287.variants.prime_conjecture": [
+    "doce excepciones entre 1 y un millón",
+    "282-308",
+    null,
+    null
+  ],
+  "Erdos288.erdos_288": [
+    "siete pares hasta 512 salvo intercambio",
+    "282-308",
+    null,
+    null
+  ],
+  "Erdos288.erdos_288.variants.exists_k_gt_2": [
+    "equivalencia en Lean con la finitud para tres intervalos",
+    "282-308",
+    10588,
+    null
+  ],
+  "Erdos288.erdos_288.variants.i2_card_eq_1": [
+    "reducción por inyección a la pregunta de dos intervalos",
+    "282-308",
+    null,
+    null
+  ],
+  "Erdos288.erdos_288.variants.k_intervals": [
+    "monotonía descendente de finitud para k positivo en Lean",
+    "282-308",
+    10588,
+    null
+  ],
+  "Erdos291.erdos_291.parts.i": [
+    "criba por dígito principal hasta un millón, 138902 casos",
+    "282-308",
+    null,
+    null
+  ],
+  "Erdos291.erdos_291.variants.shiu_heuristic_asymptotic": [
+    "implicaciones hacia infinitud y densidad cero",
+    "282-308",
+    null,
+    null
+  ],
+  "Erdos291.erdos_291.variants.shiu_heuristic_density_zero": [
+    "conteo por tramos y deducción condicional desde la cota superior",
+    "282-308",
+    null,
+    null
+  ],
+  "Erdos295.erdos_295": [
+    "el exceso acotado exigiría un denominador exponencial",
+    "282-308",
+    null,
+    null
+  ],
+  "Erdos302.erdos_302.parts.i": [
+    "comprobación de la construcción de Cambie y cota de Kitamura",
+    "282-308",
+    null,
+    null
+  ],
+  "Erdos307.erdos_307": [
+    "determinación del segundo conjunto a partir del primero",
+    "282-308",
+    null,
+    7676
+  ],
+  "Erdos308.erdos_308.variants.all_N": [
+    "intervalo para cada N por el teorema de Pauzner reproducido en Lean",
+    "282-308",
+    null,
+    7888
+  ],
+  "Erdos311.erdos_311": [
+    "mínimo exacto en ocho valores hasta N = 40",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos312.erdos_312": [
+    "cota exponencial para multiplicidad acotada",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos313.erdos_313": [
+    "unicidad del conjunto de primos y equivalencia con la variante",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos313.erdos_313.variants.primary_pseudoperfect_are_infinite": [
+    "extensión cuando m + 1 es primo y equivalencia por proyección",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos317.erdos_317": [
+    "cota superior por diferencias de subsumas",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos317.erdos_317.variants.claim2": [
+    "obstrucción modular para cada n de 5 a 100000",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos319.erdos_319": [
+    "cálculos exactos para N par entre 10 y 22 con signos fijos",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos321.erdos_321": [
+    "R(22) = 16 por enumeración de relaciones y ramificación",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos321.erdos_321.variants.isBigO": [
+    "especialización de la cota de Bleicher y Erdős con r = 3",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos321.erdos_321.variants.isLittleO": [
+    "deducción de o(N log₂ N / log N) con logaritmo iterado",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos321.erdos_321.variants.isTheta": [
+    "potencias primas y comparación con cotas conocidas, sin orden óptimo",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos322.erdos_322": [
+    "implicación de la negación a la hipótesis K* para el mismo exponente",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos323.erdos_323.parts.i": [
+    "deducción desde el segundo momento y casos k = 1, 2",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos323.erdos_323.parts.ii": [
+    "caso m = 1 y reducción al control de colisiones para m < k",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos323.erdos_323.variants.k_gt_2": [
+    "la densidad cero exigiría multiplicidades no acotadas",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos324.erdos_324": [
+    "implicación desde el caso del polinomio X^5",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos324.erdos_324.variants.quintic": [
+    "restricción sobre diferencias y 500500 pares comprobados hasta 1000",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos325.erdos_325": [
+    "reducción para k > 3 y conflicto en cubos con la variante de 323",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos325.erdos_325.variants.weaker": [
+    "deducción desde las dos partes principales de 323",
+    "311-326",
+    null,
+    null
+  ],
+  "Erdos326.erdos_326": [
+    "cota necesaria c ≤ π/8 y criterio de minimalidad por sumas únicas",
+    "311-326",
+    null,
+    null
+  ]
+}
