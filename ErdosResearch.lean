@@ -17,3 +17,4 @@ import ErdosResearch.Window
 import ErdosResearch.Kite
 import ErdosResearch.Strips
 import ErdosResearch.Crescent
+import ErdosResearch.Fractions
