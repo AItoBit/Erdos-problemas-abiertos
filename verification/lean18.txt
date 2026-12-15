@@ -1,0 +1,11 @@
+Selected lines from https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49484155345/job/152334678093
+Commit 277c866bd462d9992a8dc22cb3d884713550e2de
+External dependency vinnor/erdos-18 at 92de2ab5d5025fc5bb20edaa04705f958e517d11
+
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Build completed successfully (5809 jobs).
+'Archive18.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Archive18.practical_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Archive18.erdos_18c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Archive18.erdos_18b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Archive18.erdos_18a' depends on axioms: [propext, Classical.choice, Quot.sound]

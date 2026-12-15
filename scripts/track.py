@@ -75,6 +75,8 @@ def contribution(n, name):
         summary, note = "parcial", "10-11"
     if n in (13,15,17,18,19):
         summary, note = ("cálculo finito" if n == 17 else "parcial"), "13-19"
+    if n == 18:
+        summary, note, submitted = "deducción a partir de fuente externa", "18", PR+"10569"
     if n in (21,23,25,28,30,32,33,36):
         summary, note = "parcial", "21-36"
         if n == 36:

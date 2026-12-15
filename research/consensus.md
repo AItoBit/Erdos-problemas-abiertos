@@ -1,6 +1,6 @@
 # Literature review with Consensus
 
-15 December 2026. Eight topic searches returned 78 records before deduplication. We fetched 16 selected records and read their abstracts. Numbers in brackets are the search ranks within each query. The comments distinguish the scope of the reported results from the questions in this archive. A database entry by itself does not verify a proof.
+15 December 2026. Fourteen topic searches returned 138 records before deduplication. We fetched 28 selected records and reviewed the available abstracts. Numbers in brackets are the search ranks within each query. The comments distinguish the scope of the reported results from the questions in this archive. A database entry by itself does not verify a proof.
 
 ## Erdős 5
 
@@ -49,3 +49,39 @@
 [1] Boon Suan Ho (2026). [Counterexamples for lacunary dilates via dyadic spike blocks](https://consensus.app/papers/ho-counterexamples-for-lacunary-dilates-via-dyadic/w:5bf16e67-ca4f-45ce-b21f-f47eb1c9b248/). The same dyadic construction addresses 995 and 996. Our joint note reconstructs the negative answers using the paper linked there.
 
 [7] Bennet Luis Koch (2026). [Sharp growth of lacunary dilate sums in Erdős Problem 995](https://consensus.app/papers/koch-sharp-growth-of-lacunary-dilate-sums-in-erdős/w:41a5dc1e-c6b2-4450-8119-69238069df0c/). The preprint claims an optimal growth scale. We have not verified the sharper endpoint assertions and do not rely on them.
+
+## Erdős 18
+
+[1] Matteas Ellis (2026). [The 2-Density of Factorial Divisors and Progress on Erdős Problem #18](https://consensus.app/papers/ellis-the-2density-of-factorial-divisors-and-progress-on/w:052df360-6cb3-435f-a4f8-dc5ef6c72bed/). The reported lower bound has the same logarithmic order as the counting estimate in our note. The conjectured matching upper bound is stronger than part (c).
+
+[2] vinnor (2026). [An Elementary Carry-Free Proof of h(n!) = O((log n)^3 log log n) for Erdős Problem #18](https://consensus.app/papers/vinnor-an-elementary-carryfree-proof-of-hn-olog-n3-log/w:1818da01-98cc-438a-97fa-84a1b71e39d5/). A polylogarithmic bound gives all three positive results. The separate Lean check in this repository uses the simpler fifth-power result from the same project.
+
+[3] John Maxwell Campbell (2026). [On a problem due to Erdős related to practical numbers](https://consensus.app/papers/campbell-on-a-problem-due-to-erdős-related-to-practical/w:58597090-a425-4f76-a8f1-c2425ca8eed5/). The lower bound for all sufficiently large practical numbers rules out a single logarithm of a logarithm. It permits higher fixed powers in (a).
+
+[4] Scott D. Hughes (2026). [Sums of Distinct Divisors of Factorials](https://consensus.app/papers/hughes-sums-of-distinct-divisors-of-factorials/w:59d92e33-5f99-4560-a0bd-26e440fd323a/). The estimate of order n divided by log n is useful for comparison but cannot on its own establish part (b).
+
+## Erdős 32
+
+[1] Artyom Olegovich Radomskii (2026). [A lower bound for additive complements to the primes](https://consensus.app/papers/radomskii-a-lower-bound-for-additive-complements-to-the/w:d5ef69c5-6292-4bd7-85bb-0a51a65c88de/). The reported lower bound has order log X times log log X. This still leaves a gap to the square of log X.
+
+## Erdős 33
+
+[1] Yuchen Ding (2020). [Green’s problem on additive complements of the squares](https://consensus.app/papers/ding-green’s-problem-on-additive-complements-of-the/w:83c62e2b-0208-4379-a352-c3d5d38d2595/). A fluctuation bound for the ordered elements of a complement and the exact optimum of its counting limsup are different targets.
+
+[3] Yong-Gao Chen, Jin-Hui Fang (2017). [Additive complements of the squares](https://consensus.app/papers/chen-fang-additive-complements-of-the-squares/w:8472e07c-721c-42c3-897c-13398bc13c66/). This record did not supply an abstract. We make no inference from the title.
+
+## Erdős 36
+
+[1] Malko (2026). [An improved upper bound for the Erdős minimum overlap constant.](https://consensus.app/papers/malko-an-improved-upper-bound-for-the-erdős-minimum/w:2a073f4f-5c16-4f66-a790-4e8240aeb91a/). The abstract reports an upper bound smaller than the threshold in the archive. The transfer to the discrete definition requires a separate check.
+
+[2] Ali Uyar (2026). [A Machine-Checked Lower Bound of 0.380635951724713 for Erdős's Minimum Overlap Problem in Lean 4](https://consensus.app/papers/uyar-a-machinechecked-lower-bound-of-0380635951724713/w:2c252f69-3b04-426a-a3a7-8e90e70616f6/). The author reports a stronger lower bound for every discrete size. We have not rebuilt the calculation.
+
+[5] Haowen Deng (2026). [A Sharper Certified Lower Bound for Erdos' Minimum-Overlap Problem](https://consensus.app/papers/deng-a-sharper-certified-lower-bound-for-erdos/w:65a14ee7-f742-4771-9d68-873deca7d093/). Another certificate gives an improvement over the archived lower threshold. Our note compares two specific external projects without claiming a record.
+
+## Erdős 142
+
+[1] Christopher Mills (2026). [Progressions from Divergent Reciprocals, at Every $k$](https://consensus.app/papers/mills-progressions-from-divergent-reciprocals-at-every-k/w:14313661-028b-476c-9623-e4f33238627e/). This reduction concerns sufficient quantitative conditions for divergent reciprocal sums to force progressions. Our note uses the quantitative theorem directly and gives a converse deduction for the little-o bound.
+
+## Erdős 786
+
+[1] Shisheng Li (2026). [A negative answer to Erdős Problem #786](https://consensus.app/papers/li-a-negative-answer-to-erdős-problem-786/w:312eb3b6-5650-4746-b00f-34c73abae167/). The finite density gap and its infinite consequence concern distinct factors on each side, as in the two archived statements.
