@@ -164,6 +164,8 @@ def contribution(n, name):
                    145: "criterio equivalente de colas uniformes",
                    147: "casos impares con pérdida explícita",
                    148: "recurrencia inferior y comparación de escalas"}[n]
+    if n == 148:
+        submitted = PR+"10575"
     if note:
         note = "research/"+note+".md"
         assert Path(note).is_file(), note

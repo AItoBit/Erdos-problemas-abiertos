@@ -1,0 +1,98 @@
+{
+  "scope": "Retrospective check only. No independent held-out evaluation.",
+  "obligations": {
+    "nodes": [
+      {
+        "id": "positive",
+        "uses": [],
+        "state": "established"
+      },
+      {
+        "id": "normalized ordered pairs",
+        "uses": [],
+        "state": "established"
+      },
+      {
+        "id": "limit one",
+        "uses": [
+          "positive",
+          "normalized ordered pairs"
+        ],
+        "state": "open"
+      },
+      {
+        "id": "nonzero",
+        "uses": [
+          "limit one"
+        ],
+        "state": "open"
+      },
+      {
+        "id": "all real limits",
+        "uses": [
+          "positive",
+          "normalized ordered pairs",
+          "zero example",
+          "necessary sign"
+        ],
+        "state": "open"
+      },
+      {
+        "id": "zero example",
+        "uses": [
+          "normalized ordered pairs"
+        ],
+        "state": "open"
+      },
+      {
+        "id": "necessary sign",
+        "uses": [],
+        "state": "open"
+      },
+      {
+        "id": "66",
+        "uses": [
+          "nonzero",
+          "all real limits"
+        ],
+        "state": "open"
+      }
+    ],
+    "r": "{\"target\":\"66\",\"open\":6,\"ready\":[{\"id\":\"limit one\",\"downstream\":2},{\"id\":\"necessary sign\",\"downstream\":2},{\"id\":\"zero example\",\"downstream\":2}]}"
+  },
+  "comparison": {
+    "cases": [
+      {
+        "id": "archive60",
+        "expected": "refutation",
+        "baseline": "refutation",
+        "candidate": "refutation"
+      },
+      {
+        "id": "archive70-omega_one",
+        "expected": "refutation",
+        "baseline": "refutation",
+        "candidate": "refutation"
+      },
+      {
+        "id": "archive96",
+        "expected": "refutation",
+        "baseline": "refutation",
+        "candidate": "refutation"
+      },
+      {
+        "id": "archive123-snug",
+        "expected": "proof",
+        "baseline": "proof",
+        "candidate": "proof"
+      },
+      {
+        "id": "archive137-multiple_powerful_factors",
+        "expected": "proof",
+        "baseline": "proof",
+        "candidate": "proof"
+      }
+    ],
+    "result": "{\"decision\":\"retain_baseline\",\"controls_complete\":false,\"paired\":5,\"gains\":[],\"regressions\":[],\"false_claims\":[]}"
+  }
+}

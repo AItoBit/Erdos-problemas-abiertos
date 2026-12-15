@@ -176,10 +176,12 @@ lemma small_digit {d a : ℕ} (hd : 3 ≤ d) (ha : a ∈ sumsOfDistinctPowers d 
     Finset.sum_insert (by decide : (2:ℕ) ∉ ({3} : Finset ℕ)), Finset.sum_singleton, pow_one]
   split_ifs <;> simp
 
+set_option maxHeartbeats 800000 in
 /-- Sharpness of the threshold. -/
 theorem missing_79 :
     79 ∉ sumsOfDistinctPowers 3 1 + sumsOfDistinctPowers 4 1 + sumsOfDistinctPowers 5 1 := by
   rintro ⟨x, ⟨a,ha,b,hb,rfl⟩, c,hc,h⟩
+  change a + b + c = 79 at h
   have ha' := small_digit (by decide : 3 ≤ 3) ha (by omega)
   have hb' := small_digit (by decide : 3 ≤ 4) hb (by omega)
   have hc' := small_digit (by decide : 3 ≤ 5) hc (by omega)
