@@ -18,3 +18,6 @@ import ErdosResearch.Kite
 import ErdosResearch.Strips
 import ErdosResearch.Crescent
 import ErdosResearch.Fractions
+import ErdosResearch.ReciprocalTail
+import ErdosResearch.LucasCover
+import ErdosResearch.IntegralIntervals
