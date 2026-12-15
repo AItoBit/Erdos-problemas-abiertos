@@ -1,5 +1,6 @@
 /- Adapted from Formal Conjectures, Apache 2.0, copyright 2025 The Formal Conjectures Authors.
 https://github.com/google-deepmind/formal-conjectures/blob/91804c04e56b45f7b1a8c398737b9df77a3118d8/FormalConjectures/ErdosProblems/66.lean -/
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import FormalConjecturesForMathlib.Combinatorics.Additive.Convolution
 
 open Filter AdditiveCombinatorics

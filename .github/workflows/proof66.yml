@@ -40,7 +40,8 @@ jobs:
           if grep -Enw 'sorry|admit|sorryAx|axiom|unsafe|native_decide' Erdos66/Recheck*.lean; then exit 1; fi
           lake env lean --version
           lake exe cache get
-          lake build +Erdos66.RecheckSpec +Erdos66.RecheckProof 2>&1 | tee "$RUNNER_TEMP/bridge.log"
+          lake build +Erdos66.RecheckSpec +Erdos66.RecheckProof
+          lake env lean Erdos66/RecheckProof.lean 2>&1 | tee "$RUNNER_TEMP/bridge.log"
           python3 "$root/scripts/check_bridge.py" Erdos66/RecheckProof.lean "$RUNNER_TEMP/bridge.log"
           python3 "$root/scripts/verify.py" --spec-module Erdos66.RecheckSpec --proof-module Erdos66.RecheckProof --target Frozen66.Target --theorem Archive66.nonzero_limit
           python3 "$root/scripts/verify.py" --spec-module Erdos66.RecheckSpec --proof-module Erdos66.RecheckProof --target Frozen66.LimitOne --theorem Archive66.limit_one
