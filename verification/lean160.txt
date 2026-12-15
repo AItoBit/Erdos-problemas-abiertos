@@ -1,0 +1,8 @@
+Selected lines from https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49491880863/job/152360289160
+Commit 8b74c67be19739ddd0c01b28a99aaaa4bb68357e
+
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+Build completed successfully (2056 jobs).
+'Archive160.better_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Archive160.sub_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the axiom lists of all 2 results in Archive160.
