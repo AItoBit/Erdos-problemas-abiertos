@@ -18,7 +18,7 @@ def integralFamilies (k : ℕ) : Set (Fin k → ℕ+ × ℕ+) :=
 the first interval then recovers the original ordered family. -/
 theorem finite_of_succ {k : ℕ} (hk : 0 < k) (h : (integralFamilies (k + 1)).Finite) :
     (integralFamilies k).Finite := by
-  apply (h.image (fun J (i : Fin k) ↦ J (Fin.succ i))).subset
+  apply (h.image (fun (J : Fin (k+1) → ℕ+ × ℕ+) (i : Fin k) ↦ J i.succ)).subset
   intro I hI
   obtain ⟨n, hn⟩ := (hI ⟨0, hk⟩).2
   refine ⟨Fin.cons (α := fun _ ↦ ℕ+ × ℕ+) (1, 1) I, ?_, ?_⟩
