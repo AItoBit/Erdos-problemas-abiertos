@@ -33,14 +33,14 @@ theorem pointwise (f : ℕ → ℝ) (hc : Monotone (diff f)) (e : ℕ → Bool) 
   | succ n ih =>
     rw [hits, Finset.sum_range_succ, ← add_assoc]
     by_cases h : e n = true
-    · simp only [if_pos h]
+    · simp only [ite_eq_left h]
       have hd := hc (hits_le e n)
       calc
         f (hits e n + 1) = f (hits e n) + diff f (hits e n) := by
           unfold diff
           ring
         _ ≤ _ := add_le_add ih hd
-    · simpa only [if_neg h, add_zero] using ih
+    · simpa only [ite_eq_right h, add_zero] using ih
 
 /-- A nonnegative increasing convex test of an indicator count. If the u
 are nonincreasing, the right side is the expectation for nested events. -/

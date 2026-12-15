@@ -1,0 +1,101 @@
+m= 11  odd multiples=                6  survivors=0
+m= 12  odd multiples=               13  survivors=0
+m= 13  odd multiples=                2  survivors=0
+m= 14  odd multiples=                4  survivors=0
+m= 15  odd multiples=                7  survivors=0
+m= 16  odd multiples=               16  survivors=0
+m= 17  odd multiples=               30  survivors=0
+m= 18  odd multiples=               61  survivors=0
+m= 19  odd multiples=                7  survivors=0
+m= 20  odd multiples=               13  survivors=0
+m= 21  odd multiples=               25  survivors=0
+m= 22  odd multiples=               52  survivors=0
+m= 23  odd multiples=              103  survivors=0
+m= 24  odd multiples=              206  survivors=0
+m= 25  odd multiples=              411  survivors=0
+m= 26  odd multiples=              824  survivors=0
+m= 27  odd multiples=             1646  survivors=0
+m= 28  odd multiples=             3294  survivors=0
+m= 29  odd multiples=              227  survivors=0
+m= 30  odd multiples=              454  survivors=0
+m= 31  odd multiples=              909  survivors=0
+m= 32  odd multiples=             1817  survivors=0
+m= 33  odd multiples=             3634  survivors=0
+m= 34  odd multiples=             7268  survivors=0
+m= 35  odd multiples=            14536  survivors=0
+m= 36  odd multiples=            29071  survivors=0
+m= 37  odd multiples=             1572  survivors=0
+m= 38  odd multiples=             3143  survivors=0
+m= 39  odd multiples=             6286  survivors=0
+m= 40  odd multiples=            12571  survivors=0
+m= 41  odd multiples=            25143  survivors=0
+m= 42  odd multiples=            50286  survivors=0
+m= 43  odd multiples=           100573  survivors=0
+m= 44  odd multiples=           201145  survivors=0
+m= 45  odd multiples=           402290  survivors=0
+m= 46  odd multiples=           804580  survivors=0
+m= 47  odd multiples=          1609160  survivors=0
+m= 48  odd multiples=          3218319  survivors=0
+m= 49  odd multiples=          6436640  survivors=0
+m= 50  odd multiples=         12873278  survivors=0
+m= 51  odd multiples=         25746557  survivors=0
+m= 52  odd multiples=         51493115  survivors=0
+m= 53  odd multiples=          1943137  survivors=0
+m= 54  odd multiples=          3886273  survivors=0
+m= 55  odd multiples=          7772545  survivors=0
+m= 56  odd multiples=         15545091  survivors=0
+m= 57  odd multiples=         31090183  survivors=0
+m= 58  odd multiples=         62180364  survivors=0
+m= 59  odd multiples=          2107809  survivors=0
+m= 60  odd multiples=          4215618  survivors=0
+m= 61  odd multiples=           138217  survivors=0
+m= 62  odd multiples=           276434  survivors=0
+m= 63  odd multiples=           552868  survivors=0
+m= 64  odd multiples=          1105736  survivors=0
+m= 65  odd multiples=          2211471  survivors=0
+m= 66  odd multiples=          4422944  survivors=0
+m= 67  odd multiples=           132028  survivors=0
+m= 68  odd multiples=           264057  survivors=0
+m= 69  odd multiples=           528112  survivors=0
+m= 70  odd multiples=          1056226  survivors=0
+m= 71  odd multiples=          2112450  survivors=0
+m= 72  odd multiples=          4224901  survivors=0
+m= 73  odd multiples=          8449803  survivors=0
+m= 74  odd multiples=         16899604  survivors=0
+m= 75  odd multiples=         33799210  survivors=0
+m= 76  odd multiples=         67598418  survivors=0
+m= 77  odd multiples=        135196838  survivors=0
+m= 78  odd multiples=        270393674  survivors=0
+m= 79  odd multiples=        540787349  survivors=0
+m= 80  odd multiples=       1081574698  survivors=0
+m= 81  odd multiples=       2163149397  survivors=0
+m= 82  odd multiples=       4326298793  survivors=0
+m= 83  odd multiples=        104248163  survivors=0
+m= 84  odd multiples=        208496328  survivors=0
+m= 85  odd multiples=        416992654  survivors=0
+m= 86  odd multiples=        833985310  survivors=0
+m= 87  odd multiples=       1667970619  survivors=0
+m= 88  odd multiples=       3335941238  survivors=0
+m= 89  odd multiples=       6671882475  survivors=0
+m= 90  odd multiples=      13343764952  survivors=0
+m= 91  odd multiples=      26687529903  survivors=0
+m= 92  odd multiples=      53375059806  survivors=0
+m= 93  odd multiples=     106750119611  survivors=0
+m= 94  odd multiples=     213500239223  survivors=0
+m= 95  odd multiples=     427000478446  survivors=0
+m= 96  odd multiples=     854000956892  survivors=0
+m= 97  odd multiples=    1708001913784  survivors=0
+m= 98  odd multiples=    3416003827568  survivors=0
+m= 99  odd multiples=    6832007655137  survivors=0
+m=100  odd multiples=   13664015310272  survivors=0
+m=101  odd multiples=     270574560600  survivors=0
+m=102  odd multiples=     541149121199  survivors=0
+m=103  odd multiples=    1082298242398  survivors=0
+m=104  odd multiples=    2164596484795  survivors=0
+m=105  odd multiples=    4329192969592  survivors=0
+m=106  odd multiples=    8658385939182  survivors=0
+m=107  odd multiples=     161838989518  survivors=0
+m=108  odd multiples=     323677979035  survivors=0
+m=109  odd multiples=     647355958069  survivors=0
+Reduced multipliers covered: 45515889580311
+Solutions for 2 < n < 2^110: [4, 7, 15, 21, 45, 75, 105]

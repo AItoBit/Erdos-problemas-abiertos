@@ -87,9 +87,9 @@ theorem erdos_409.parts.i.isLittleO (c : ℕ → ℕ)
     (fun n => (c n : ℝ)) =o[atTop] erdos_409.parts.i.isLittleO.answer := by
   have hlog : (fun _ : ℕ => (1 : ℝ)) =o[atTop] (fun n : ℕ => Real.log n) :=
     (Asymptotics.isLittleO_const_id_atTop (1 : ℝ)).comp_tendsto
-      (Real.tendsto_log_atTop.comp tendsto_natCast_atTop)
-  simpa only [mul_one, erdos_409.parts.i.isBigO.answer, erdos_409.parts.i.isLittleO.answer]
-    using (erdos_409.parts.i.isBigO c h).mul_isLittleO hlog
+      (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop)
+  simpa only [mul_one]
+    using! (erdos_409.parts.i.isBigO c h).mul_isLittleO hlog
 
 #print axioms erdos_409.parts.i.isLittleO
 

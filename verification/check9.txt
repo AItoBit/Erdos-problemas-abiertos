@@ -1,0 +1,3 @@
+Periods 1 through 359 certified, offsets 0 through 7.
+Diagonal union bound alone sufficed for 268 periods.
+Recursive nodes visited across remaining periods: 6709.

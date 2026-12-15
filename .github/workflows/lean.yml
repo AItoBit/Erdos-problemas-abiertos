@@ -5,6 +5,7 @@ on:
       - '**.lean'
       - 'lake*'
       - 'lean-toolchain'
+      - 'scripts/check_lean.py'
       - '.github/workflows/lean.yml'
   workflow_dispatch:
 permissions:
@@ -29,5 +30,4 @@ jobs:
           set -o pipefail
           if grep -Enw 'sorry|admit|sorryAx|axiom|unsafe|native_decide' ErdosResearch.lean ErdosResearch/*.lean; then exit 1; fi
           lake build 2>&1 | tee "$RUNNER_TEMP/build.log"
-          grep 'depends on axioms\|does not depend on any axioms' "$RUNNER_TEMP/build.log"
-          if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' "$RUNNER_TEMP/build.log"; then exit 1; fi
+          python3 scripts/check_lean.py "$RUNNER_TEMP/build.log"
