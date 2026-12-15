@@ -57,7 +57,8 @@ lemma lift_bits {P Q : ℕ → Prop} {x m : ℕ} (h : Step P Q x) (hb : Bits P m
   rw [addColumn, Nat.testBit_or, Nat.testBit_shiftLeft, Bool.or_eq_true] at hn
   rcases hn with hn | hn
   · exact (h n (hb n hn)).1
-  · obtain ⟨hx, hbit⟩ := Bool.and_eq_true.mp hn
+  · rw [Bool.and_eq_true] at hn
+    obtain ⟨hx, hbit⟩ := hn
     have le : x ≤ n := of_decide_eq_true hx
     simpa only [Nat.sub_add_cancel le] using (h _ (hb _ hbit)).2
 
@@ -68,7 +69,8 @@ lemma zero_bits : Bits (Rep 1 1 1) 1 := by
 
 def Covers (P : ℕ → Prop) (b : ℕ) : Prop := ∀ n, 80 ≤ n → n ≤ b → P n
 
-set_option maxRecDepth 4096 in
+set_option exponentiation.threshold 4096 in
+set_option maxRecDepth 8192 in
 set_option maxHeartbeats 800000 in
 lemma seed : Covers (Rep 7 6 5) 3156 := by
   have h1 := lift_bits (next3 (i := 1) (j := 1) (k := 1) (by decide)) zero_bits

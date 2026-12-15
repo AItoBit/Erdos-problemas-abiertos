@@ -21,7 +21,7 @@ theorem two_pow_extremalNumber_le_numFree {k : ℕ} {H : SimpleGraph (Fin k)}
     (hH : H ≠ ⊥) (n : ℕ) : 2 ^ extremalNumber n H ≤ numFree H n := by
   classical
   obtain ⟨G, d, hG⟩ := exists_isExtremal_free (V := Fin n) hH
-  letI : DecidableRel G.Adj := d
+  let _ : DecidableRel G.Adj := d
   have hc : G.edgeSet.ncard = extremalNumber n H := by
     rw [← G.coe_edgeFinset, Set.ncard_coe_finset]
     simpa only [Fintype.card_fin] using card_edgeFinset_of_isExtremal_free hG
