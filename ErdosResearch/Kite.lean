@@ -95,19 +95,19 @@ theorem metric_relation (A B C D : E) (a t : ℝ) (ht : t * (2-a) = 1)
   have cy : ‖Y‖ ^ 2 = 2+2*a := by simpa only [Y, dist_eq_norm] using hC
   have dz : ‖Z‖ ^ 2 = 2+2*a := by simpa only [Z, dist_eq_norm] using hD
   have pol (v w : E) : dist v w ^ 2 =
-      ‖v-A‖ ^ 2 - 2 * ⟪v-A,w-A⟫_ℝ + ‖w-A‖ ^ 2 := by
+      ‖v-A‖ ^ 2 - 2 * ⟪v-A,w-A⟫ + ‖w-A‖ ^ 2 := by
     rw [← norm_sub_sq_real, sub_sub_sub_cancel_right, dist_eq_norm]
-  have yx : ⟪Y,X⟫_ℝ = 1+a := by
+  have yx : ⟪Y,X⟫ = 1+a := by
     change ‖C-A‖ ^ 2 = _ at cy
     change ‖B-A‖ ^ 2 = _ at bx
     dsimp [Y,X]
     linarith [pol C B]
-  have zx : ⟪Z,X⟫_ℝ = 1+a := by
+  have zx : ⟪Z,X⟫ = 1+a := by
     change ‖D-A‖ ^ 2 = _ at dz
     change ‖B-A‖ ^ 2 = _ at bx
     dsimp [Z,X]
     linarith [pol D B]
-  have yz : ⟪Y,Z⟫_ℝ = 2*a*(1+a) := by
+  have yz : ⟪Y,Z⟫ = 2*a*(1+a) := by
     change ‖C-A‖ ^ 2 = _ at cy
     change ‖D-A‖ ^ 2 = _ at dz
     dsimp [Y,Z]
@@ -120,7 +120,7 @@ theorem metric_relation (A B C D : E) (a t : ℝ) (ht : t * (2-a) = 1)
       inner_add_right, real_inner_smul_right, real_inner_self_eq_norm_sq, bx,cy,dz,
       real_inner_comm Y X,real_inner_comm Z X,real_inner_comm Y Z,yx,zx,yz]
     ring
-  have proj := congrArg (fun w : E => ⟪w,z-A⟫_ℝ) rel
+  have proj := congrArg (fun w : E => ⟪w,z-A⟫) rel
   simp only [inner_sub_left, inner_add_left, real_inner_smul_left, inner_zero_left] at proj
   have factor : dist B z ^ 2 + dist B z ^ 2 + dist B z ^ 2 - dist A z ^ 2 -
       dist C z ^ 2 - dist D z ^ 2 = (2-a)*(dist B z ^ 2 - dist A z ^ 2) := by
@@ -187,7 +187,8 @@ theorem circle_obstruction :
       (∀ x ∈ S, dist x (pt 0 0) = 1) ∧ ¬ IsSubtransitive S := by
   obtain ⟨t,ht,hl,hu⟩ := dense_liouville.exists_between (by norm_num : (1:ℝ)/2 < 1)
   have hli : Liouville t := ht
-  have htr : Transcendental ℚ t := hli.transcendental.extendScalars ℚ
+  have htr : Transcendental ℚ t := fun h =>
+    hli.transcendental ((IsFractionRing.isAlgebraic_iff ℤ ℚ ℝ).mpr h)
   have hp : 0 < t := by linarith
   let a := 2 - 1/t
   have prod : t * (2-a) = 1 := by dsimp [a]; rw [sub_sub_cancel]; field_simp
