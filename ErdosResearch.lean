@@ -15,3 +15,4 @@ import ErdosResearch.FarProducts
 import ErdosResearch.ThreeBases
 import ErdosResearch.Window
 import ErdosResearch.Kite
+import ErdosResearch.Strips
