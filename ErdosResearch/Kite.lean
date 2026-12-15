@@ -97,12 +97,12 @@ theorem metric_relation (A B C D : E) (a t : ℝ) (ht : t * (2-a) = 1)
   have pol (v w : E) : dist v w ^ 2 =
       ‖v-A‖ ^ 2 - 2 * ⟪v-A,w-A⟫ + ‖w-A‖ ^ 2 := by
     rw [← norm_sub_sq_real, sub_sub_sub_cancel_right, dist_eq_norm]
-  have yx : ⟪Y,X⟫ = 1+a := by
+  have yx : ⟪Y,X⟫ = 2+2*a := by
     change ‖C-A‖ ^ 2 = _ at cy
     change ‖B-A‖ ^ 2 = _ at bx
     dsimp [Y,X]
     linarith [pol C B]
-  have zx : ⟪Z,X⟫ = 1+a := by
+  have zx : ⟪Z,X⟫ = 2+2*a := by
     change ‖D-A‖ ^ 2 = _ at dz
     change ‖B-A‖ ^ 2 = _ at bx
     dsimp [Z,X]
@@ -117,7 +117,8 @@ theorem metric_relation (A B C D : E) (a t : ℝ) (ht : t * (2-a) = 1)
     apply sq_eq_zero_iff.mp
     rw [← real_inner_self_eq_norm_sq]
     simp only [inner_sub_left, inner_add_left, real_inner_smul_left, inner_sub_right,
-      inner_add_right, real_inner_smul_right, real_inner_self_eq_norm_sq, bx,cy,dz,
+      inner_add_right, real_inner_smul_right]
+    simp only [real_inner_self_eq_norm_sq, bx,cy,dz,
       real_inner_comm Y X,real_inner_comm Z X,real_inner_comm Y Z,yx,zx,yz]
     ring
   have proj := congrArg (fun w : E => ⟪w,z-A⟫) rel
