@@ -39,8 +39,12 @@ jobs:
           if grep -Enw 'sorry|admit|sorryAx|axiom|unsafe|native_decide' FormalConjectures/Recheck*.lean; then exit 1; fi
           curl --retry 3 -fsSL "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/d397841e12c3628322f4ff86b167f853e61d3182/proofs/Erdos74.erdos_74.variants.sqrt.lean" -o FormalConjectures/External74.lean
           echo "e32fd68f22654ed75934b1afef36a38a62340cd6887e4ea867ec29bef6687b59  FormalConjectures/External74.lean" | sha256sum --check
+          # Mathlib d13f23b names the nonnegative product comparison prod_le_prod₀.
+          sed -i '503s/Finset.prod_le_prod /Finset.prod_le_prod₀ /' FormalConjectures/External74.lean
+          grep -F 'Finset.prod_le_prod₀ (fun i hi => hg i' FormalConjectures/External74.lean
           lake env lean --version
           lake exe cache get
-          lake build +FormalConjectures.RecheckSpec +FormalConjectures.RecheckProof 2>&1 | tee "$RUNNER_TEMP/bridge.log"
+          lake build +FormalConjectures.RecheckSpec +FormalConjectures.RecheckProof
+          lake env lean FormalConjectures/RecheckProof.lean 2>&1 | tee "$RUNNER_TEMP/bridge.log"
           python3 "$root/scripts/check_bridge.py" FormalConjectures/RecheckProof.lean "$RUNNER_TEMP/bridge.log"
           python3 "$root/scripts/verify.py" --spec-module FormalConjectures.RecheckSpec --proof-module FormalConjectures.RecheckProof --target Frozen74.Target --theorem Archive74.refutation --refute
