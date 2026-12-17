@@ -46,6 +46,10 @@ automation:
       tool_setup: "Prepared a standalone Lean project, vendored the pinned source slice and ported imports and module headers."
 fidelity:
   divergences: "Uses the exact two declaration types from PR #10580, with catalogue-only attributes and other declarations omitted."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Local Lean builds and exact statement and axiom comparison passed. Independent kernel replay remains pending; no Palomar endorsement is claimed."
 alignment:
   namespace: "Erdos174"
   statements:
