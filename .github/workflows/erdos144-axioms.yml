@@ -1,0 +1,60 @@
+name: Audit pinned Erdős 144 proof
+on:
+  push:
+    branches: [ci-erdos144-axioms]
+    paths: ['.github/workflows/erdos144-axioms.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: plby/lean-proofs
+          ref: 8822f7ddef30fadbd92e1c6ab4ed897af356af5e
+          path: pinned-proof
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Replay the locked proof and audit its axioms
+        working-directory: pinned-proof/src/latest
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h "$RUNNER_TEMP" .
+          test "$(df -Pk . | awk 'END {print $4}')" -ge 12000000
+          test "$(git rev-parse HEAD)" = 8822f7ddef30fadbd92e1c6ab4ed897af356af5e
+          printf '%s  %s\n' 853dfdc2db9cda036665a9a912689916353e8681827cb84a38ebeee4ea1076eb ErdosProblems/Erdos144.lean | sha256sum -c -
+          grep -Fxq leanprover/lean4:v4.33.0 lean-toolchain
+          cp lake-manifest.json "$RUNNER_TEMP/erdos144-manifest.json"
+          curl -fLSs --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.0/lean-4.33.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          export PATH="$RUNNER_TEMP/lean-4.33.0-linux/bin:$PATH"
+          lean --version | tee "$RUNNER_TEMP/erdos144-lean.txt"
+          grep -F 'version 4.33.0' "$RUNNER_TEMP/erdos144-lean.txt"
+          grep -F d8b18978322de05a8f3dba51ef03cf5461676c17 "$RUNNER_TEMP/erdos144-lean.txt"
+          lake env true
+          cmp lake-manifest.json "$RUNNER_TEMP/erdos144-manifest.json"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = db584cd6d46c92f209a44c0f1c829460d327499d
+          test "$(git -C .lake/packages/BoundedGaps rev-parse HEAD)" = ffbb65c21afc8a36ace67720f1b0df1c63d26bd1
+          for name in formalpantheon-v4.33.0 formalpantheon-v4.33.0-s2 boundedgaps-linter-v4.33.0; do
+            patch="$PWD/patches/$name.patch"
+            if git -C .lake/packages/BoundedGaps apply --check "$patch"; then
+              git -C .lake/packages/BoundedGaps apply "$patch"
+            else
+              git -C .lake/packages/BoundedGaps apply --reverse --check "$patch"
+            fi
+          done
+          lake exe cache get Mathlib
+          lake --no-ansi build +ErdosProblems.Erdos144
+          cmp lake-manifest.json "$RUNNER_TEMP/erdos144-manifest.json"
+          printf 'import ErdosProblems.Erdos144\n#print axioms Erdos144.erdos_144\n' > "$RUNNER_TEMP/Audit144.lean"
+          lake env lean "$RUNNER_TEMP/Audit144.lean" | tee "$RUNNER_TEMP/erdos144-axioms.txt"
+          python3 - "$RUNNER_TEMP/erdos144-axioms.txt" <<'PY'
+          import re, sys
+          s = open(sys.argv[1]).read()
+          m = re.search(r"'Erdos144\.erdos_144' depends on axioms: \[([^\]]*)\]", s)
+          assert m and {a.strip() for a in m.group(1).split(',')} <= {'propext', 'Classical.choice', 'Quot.sound'}, s
+          PY
