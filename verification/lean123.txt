@@ -1,7 +1,0 @@
-Selected lines from https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49486495502/job/152342379162
-Commit 3d70bc186dc37c3dc156c8cc1d262188293b4000
-
-Lean (version 4.31.0, x86_64-unknown-linux-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)
-Build completed successfully (8590 jobs).
-'Archive123.snug' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified the axiom lists of all 1 results in Archive123.

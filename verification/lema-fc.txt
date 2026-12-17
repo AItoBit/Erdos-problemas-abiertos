@@ -1,7 +1,0 @@
-Selected lines from https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49509712618/job/152420970348
-Commit dcd65db826c6f5d562b7b1fcf70e8b40db11a5e9
-
-Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-'Erdos276.no_cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Erdos288.finite_of_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Erdos288.exists_gt_two_iff_three' depends on axioms: [propext, Classical.choice, Quot.sound]

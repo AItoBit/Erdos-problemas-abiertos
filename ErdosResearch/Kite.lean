@@ -1,4 +1,8 @@
-import Mathlib
+module
+public import PortImports
+public import Mathlib.NumberTheory.Transcendental.Liouville.Residual
+
+@[expose] public section
 
 /-!
 # A finite-permutation obstruction to transitive kites
@@ -134,6 +138,7 @@ theorem metric_relation (A B C D : E) (a t : ℝ) (ht : t * (2-a) = 1)
 def TransitiveSet (S : Set E) : Prop :=
   S.Finite ∧ ∀ x ∈ S, ∀ y ∈ S, ∃ g : E ≃ᵢ E, g '' S = S ∧ g x = y
 
+omit [InnerProductSpace ℝ E] in
 lemma perm_distance {S : Set E} (hs : TransitiveSet S)
     {A B : E} (ha : A ∈ S) (hb : B ∈ S) :
     ∃ b : Equiv.Perm S, ∀ i : S, dist A (b i).val = dist B i.val := by
@@ -152,7 +157,7 @@ theorem obstruction {S : Set E} (hs : TransitiveSet S)
     (hB : dist B A ^ 2 = 4) (hC : dist C A ^ 2 = 2+2*a)
     (hD : dist D A ^ 2 = 2+2*a) (hCB : dist C B ^ 2 = 2-2*a)
     (hDB : dist D B ^ 2 = 2-2*a) (hCD : dist C D ^ 2 = 4*(1-a^2)) : False := by
-  letI := hs.1.fintype
+  let _ := hs.1.fintype
   obtain ⟨b,hb'⟩ := perm_distance hs ha hb
   obtain ⟨c,hc'⟩ := perm_distance hs ha hc
   obtain ⟨d,hd'⟩ := perm_distance hs ha hd

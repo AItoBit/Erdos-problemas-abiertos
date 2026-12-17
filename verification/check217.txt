@@ -1,8 +1,0 @@
-n 1 metric 0 squared lengths by multiplicity
-n 2 metric 0 squared lengths by multiplicity 1
-n 3 metric 0 squared lengths by multiplicity 2 1
-n 4 metric 0 squared lengths by multiplicity 5 2 1
-n 5 metric 1 squared lengths by multiplicity 4 3 1 7
-n 6 metric 0 squared lengths by multiplicity 13 4 1 2 5
-n 7 metric 1 squared lengths by multiplicity 9 1 4 3 7 13
-n 8 metric 1 squared lengths by multiplicity 1 19 21 3 4 7 13

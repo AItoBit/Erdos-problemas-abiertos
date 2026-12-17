@@ -1,0 +1,62 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 174: Euclidean Ramsey classification and LRW refutation"
+  description: >-
+    A formal adaptation of OpenAI's classification of finite Euclidean Ramsey
+    configurations to the finite-set version of the Erdős Problem 174 catalogue
+    statement, and verification of a Ramsey cyclic kite that is not subtransitive.
+  authors: ["AItoBit"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["AItoBit"]
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["05D10", "52C10"]
+sources:
+  - title: "Erdős Problems, Problem 174"
+    id: "https://www.erdosproblems.com/174"
+    type: "web post"
+    relationship: "background"
+  - title: "A classification of finite Euclidean Ramsey configurations (OpenAI)"
+    id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/Combinatorics/EuclideanRamsey"
+    type: "formalization"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    contributors:
+      - name: "OpenAI"
+        role: "classification and circle theorems; upstream Lean proofs"
+  - title: "Transitive sets and cyclic quadrilaterals (Leader, Russell, Walters)"
+    id: "https://arxiv.org/abs/1012.5468"
+    type: "paper"
+    relationship: "background"
+  - title: "Formal Conjectures PR #10580, pinned source"
+    id: "https://github.com/AItoBit/formal-conjectures/blob/a1ea56f4306996fa91a55db3b4c080986bda7e48/FormalConjectures/ErdosProblems/174.lean"
+    type: "formalization"
+    relationship: "adapts"
+    license: "Apache-2.0"
+status:
+  scope: "Classification with the finite-set adapter and refutation of the universally quantified LRW equivalence. Does not cover the separate Graham variant."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT"]
+      framework: "ChatGPT"
+      tool_setup: "Prepared a standalone Lean project, vendored the pinned source slice and ported imports and module headers."
+fidelity:
+  divergences: "Uses the exact two declaration types from PR #10580, with catalogue-only attributes and other declarations omitted."
+alignment:
+  namespace: "Erdos174"
+  statements:
+    - source: "Formal Conjectures PR #10580: erdos_174"
+      lean: "Erdos174.erdos_174"
+      module: "Solution"
+      status: "proved"
+      note: "The criterion is imposed on the multiplied spatial block; cardinalities zero and one are included."
+    - source: "Formal Conjectures PR #10580: erdos_174.variants.leader_russell_walters"
+      lean: "Erdos174.erdos_174.variants.leader_russell_walters"
+      module: "Solution"
+      status: "proved"
+      note: "The outer universal equivalence is negated using one Ramsey non-subtransitive cyclic kite."
+acknowledgements: "OpenAI, the Formal Conjectures Authors, Erdős, Leader, Russell, Walters, and the Lean and Mathlib contributors."

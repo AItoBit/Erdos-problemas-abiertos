@@ -1,8 +1,0 @@
-Selected lines from https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49486312987/job/152341784258
-Commit 423853ca96eb339189e8b78bc86462e9d1d40080
-
-Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
-Build completed successfully (8933 jobs).
-'Archive70.four' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Archive70.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified the axiom lists of all 2 results in Archive70.

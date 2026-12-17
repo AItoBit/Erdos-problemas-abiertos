@@ -1,2 +1,0 @@
-{"excluded_through_power_ten": 10000, "last_index": 70000, "last_value": 24000, "problem": 249, "scale_power_two": 70000, "sha256_abcd": "0c7e811b1d758bb31e0c20631f622a536299c39d2f5d5c49e06910cd76dd09e2", "strict_enclosure": true, "tail_in_units": 70002, "unimodular": true}
-{"excluded_through_power_ten": 10000, "last_index": 70000, "last_value": 882389, "problem": 251, "scale_power_two": 70000, "sha256_abcd": "42d69d17767fe26b62ef19d3b6da58b57a22d72d4b196d6e6f7550807300963e", "strict_enclosure": true, "tail_in_units": 4900280006, "unimodular": true}

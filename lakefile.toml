@@ -1,13 +1,16 @@
-name = "erdos_research"
-defaultTargets = ["ErdosResearch"]
-
-[leanOptions]
-autoImplicit = false
+name = "Erdos174Palomar"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
-scope = "leanprover-community"
-rev = "v4.34.1"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0-rc2"
 
 [[lean_lib]]
-name = "ErdosResearch"
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Adapter", "ErdosResearch.Kite", "LRWProof", "MainProof", "OAI.Combinatorics.EuclideanRamsey.AdicLifting", "OAI.Combinatorics.EuclideanRamsey.Circle", "OAI.Combinatorics.EuclideanRamsey.CircleExtension", "OAI.Combinatorics.EuclideanRamsey.CircleGeometry", "OAI.Combinatorics.EuclideanRamsey.CircleInterpolation", "OAI.Combinatorics.EuclideanRamsey.CircleRows", "OAI.Combinatorics.EuclideanRamsey.CircleSpan", "OAI.Combinatorics.EuclideanRamsey.ColoringCompactness", "OAI.Combinatorics.EuclideanRamsey.Congruence", "OAI.Combinatorics.EuclideanRamsey.CornerGroup", "OAI.Combinatorics.EuclideanRamsey.CorrectionPaths", "OAI.Combinatorics.EuclideanRamsey.DerivedFractions", "OAI.Combinatorics.EuclideanRamsey.DifferentialSplitting", "OAI.Combinatorics.EuclideanRamsey.Discretization", "OAI.Combinatorics.EuclideanRamsey.FiniteEuclidean", "OAI.Combinatorics.EuclideanRamsey.GramCompletion", "OAI.Combinatorics.EuclideanRamsey.Hessian", "OAI.Combinatorics.EuclideanRamsey.LatticeMoments", "OAI.Combinatorics.EuclideanRamsey.Main", "OAI.Combinatorics.EuclideanRamsey.Model", "OAI.Combinatorics.EuclideanRamsey.NormalCost", "OAI.Combinatorics.EuclideanRamsey.OrbitAveraging", "OAI.Combinatorics.EuclideanRamsey.PathFractions", "OAI.Combinatorics.EuclideanRamsey.PathSynchronization", "OAI.Combinatorics.EuclideanRamsey.PathWords", "OAI.Combinatorics.EuclideanRamsey.Quadratic", "OAI.Combinatorics.EuclideanRamsey.RationalConvolution", "OAI.Combinatorics.EuclideanRamsey.SignedRows", "OAI.Combinatorics.EuclideanRamsey.SmoothingKernel", "OAI.Combinatorics.EuclideanRamsey.SmoothingMatrix", "OAI.Combinatorics.EuclideanRamsey.StencilConvolution", "OAI.Combinatorics.EuclideanRamsey.TensorDescent", "OAI.Combinatorics.EuclideanRamsey.TensorNecessity", "OAI.Combinatorics.EuclideanRamsey.TensorPresentation", "OAI.Combinatorics.EuclideanRamsey.UltrafilterStrings", "PortImports", "Solution"]

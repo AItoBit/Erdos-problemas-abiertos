@@ -1,9 +1,0 @@
-Selected lines from https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49486313047/job/152341784044
-Commit 423853ca96eb339189e8b78bc86462e9d1d40080
-
-Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-Build completed successfully (4751 jobs).
-'Archive137.multiple_powerful_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Archive137.eventually_not_powerful' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Archive137.finite_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified the axiom lists of all 3 results in Archive137.

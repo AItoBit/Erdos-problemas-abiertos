@@ -1,2 +1,0 @@
-g 0 diameter vectors 35 solutions 0
-g 1 diameter vectors 35 solutions 0

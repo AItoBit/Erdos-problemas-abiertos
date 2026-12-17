@@ -1,8 +1,0 @@
-Selected lines from https://github.com/AItoBit/Erdos-problemas-abiertos/actions/runs/49496618435/job/152376150922
-Commit 32bef391365e4dd2e6fcf0ccf78fdb1e7352968f
-
-Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-Build completed successfully (8960 jobs).
-'Archive174LRW.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Archive174LRW.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verified the axiom lists of all 2 results in Archive174LRW.
