@@ -1,0 +1,30 @@
+name: Erdős 174 independent replay
+on:
+  push:
+    branches: [ci-erdos174-independent]
+    paths: ['.github/workflows/erdos174-independent.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a3466fa6ce70c28fef6220dcfc28e41612c3ec48
+          persist-credentials: false
+      - name: Confirm exact Palomar source commit
+        run: test "$(git rev-parse HEAD)" = "a3466fa6ce70c28fef6220dcfc28e41612c3ec48"
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Build exact Challenge and Solution
+        run: lake build Challenge Solution
+      - name: Match declarations and replay with independent kernels
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          lake comparator --paranoid
